@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bliss Polymers — Industrial Plastic Manufacturing &amp; Wholesale Supply</title>
-  <meta name="description" content="Bliss Polymers manufactures industrial plastic crates, storage totes, tamper-evident pails, HDPE drums, and OEM moulded products for bulk buyers, distributors, and shops.">
+  <title>Bliss Polymers — Precision Plastic Manufacturing &amp; Wholesale Supply</title>
+  <meta name="description" content="Bliss Polymers manufactures industrial HDPE crates, storage containers, buckets, and custom moulded plastic products for bulk buyers, distributors, and retail shops.">
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Shared Master Stylesheet (REQUIRED — do NOT modify per page) -->
+  <!-- Shared Master Design System & Reference Architecture -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="css/whatsapp.css">
   <!-- Page-Specific Stylesheet -->
   <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <a class="bp-skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- ========================================================================
-       SHARED HEADER — DO NOT ALTER STRUCTURE, LABELS, OR URLS
-       ======================================================================== -->
+  <!-- SHARED HEADER -->
   <header class="bp-header" data-bp-header>
     <div class="bp-container bp-header-inner">
       <a class="bp-brand" href="index.html" aria-label="Bliss Polymers Home">
@@ -56,47 +56,30 @@
       </a>
 
       <nav class="bp-nav" aria-label="Primary navigation">
-        <a class="bp-nav-link" href="index.html">Home</a>
+        <a class="bp-nav-link" href="index.html" aria-current="page">Home</a>
         <a class="bp-nav-link" href="about.html">About</a>
         <a class="bp-nav-link" href="products.html">Products</a>
-        <a class="bp-nav-link" href="factory-quality.html">Factory &amp; Quality</a>
+        <a class="bp-nav-link" href="factory.html">Factory &amp; Quality</a>
         <a class="bp-nav-link" href="contact.html">Contact</a>
       </nav>
 
       <div class="bp-header-actions">
-        <a class="bp-btn bp-btn-primary bp-btn-sm" href="contact.html#quote">
+        <a class="bp-btn bp-btn-primary bp-btn-sm" href="quote.html">
           <span>Get a Quote</span>
           <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
 
-        <button
-          class="bp-menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="bp-mobile-drawer"
-          aria-label="Open navigation menu"
-          data-bp-menu-toggle
-        >
-          <span class="bp-menu-bars" aria-hidden="true">
-            <span></span>
-            <span></span>
-          </span>
+        <button class="bp-menu-toggle" type="button" aria-expanded="false" aria-controls="bp-mobile-drawer" aria-label="Open navigation menu" data-bp-menu-toggle>
+          <span class="bp-menu-bars" aria-hidden="true"><span></span><span></span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Backdrop & Drawer -->
   <div class="bp-mobile-backdrop" data-bp-mobile-backdrop aria-hidden="true"></div>
-  <aside
-    id="bp-mobile-drawer"
-    class="bp-mobile-drawer"
-    aria-label="Mobile navigation"
-    aria-hidden="true"
-    data-bp-mobile-drawer
-  >
+  <aside id="bp-mobile-drawer" class="bp-mobile-drawer" aria-label="Mobile navigation" aria-hidden="true" data-bp-mobile-drawer>
     <div>
       <div class="bp-mobile-drawer-head">
         <span class="bp-brand" aria-label="Bliss Polymers">
@@ -129,12 +112,7 @@
             <span class="bp-brand-secondary"><span class="bp-brand-accent-char">P</span>olymers</span>
           </span>
         </span>
-        <button
-          class="bp-icon-btn"
-          type="button"
-          aria-label="Close navigation menu"
-          data-bp-menu-close
-        >
+        <button class="bp-icon-btn" type="button" aria-label="Close navigation menu" data-bp-menu-close>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
@@ -142,16 +120,16 @@
       </div>
 
       <nav class="bp-mobile-nav" aria-label="Mobile primary navigation">
-        <a class="bp-mobile-nav-link" href="index.html"><span>Home</span><span aria-hidden="true">↗</span></a>
+        <a class="bp-mobile-nav-link" href="index.html" aria-current="page"><span>Home</span><span aria-hidden="true">↗</span></a>
         <a class="bp-mobile-nav-link" href="about.html"><span>About</span><span aria-hidden="true">↗</span></a>
         <a class="bp-mobile-nav-link" href="products.html"><span>Products</span><span aria-hidden="true">↗</span></a>
-        <a class="bp-mobile-nav-link" href="factory-quality.html"><span>Factory &amp; Quality</span><span aria-hidden="true">↗</span></a>
+        <a class="bp-mobile-nav-link" href="factory.html"><span>Factory &amp; Quality</span><span aria-hidden="true">↗</span></a>
         <a class="bp-mobile-nav-link" href="contact.html"><span>Contact</span><span aria-hidden="true">↗</span></a>
       </nav>
     </div>
 
     <div class="bp-mobile-drawer-foot">
-      <a class="bp-btn bp-btn-primary" href="contact.html#quote">
+      <a class="bp-btn bp-btn-primary" href="quote.html">
         <span>Get a Quote</span>
         <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -161,694 +139,938 @@
     </div>
   </aside>
 
-  <!-- ========================================================================
-       MAIN CONTENT — ELEVATED REFERENCE LAYOUT
-       ======================================================================== -->
+  <!-- MAIN CONTENT -->
   <main id="main-content">
-
-    <!-- 00: ATMOSPHERIC EDITORIAL HERO -->
+    <!-- ==================================================================
+         1. ASYMMETRIC MAGAZINE SPLIT HERO + SCULPTURAL COLLAGE
+         ================================================================== -->
     <section class="home-hero">
-      <div class="home-hero-backdrop" aria-hidden="true">
-        <img class="home-hero-backdrop-img" src="assets/images/hero-factory.jpg" alt="">
-      </div>
-      <div class="home-hero-cutout" aria-hidden="true">
-        <img src="assets/images/prod-crate-stack.png" alt="">
-      </div>
-
-      <div class="bp-container home-hero-inner">
-        <div class="home-hero-top">
-          <span class="bp-eyebrow">Industrial Plastic Manufacturing</span>
-          <h1 class="bp-display">
-            Precision polymer supply
-            <span class="bp-muted">built for scale</span>
-          </h1>
-        </div>
-
-        <div class="bp-meta-rail home-hero-rail">
-          <span class="bp-micro">Bliss Polymers · Est. Placeholder</span>
-          <span class="bp-micro">( Wholesale Plastics )</span>
-          <span class="bp-micro">Scroll to explore ↓</span>
-        </div>
-
-        <div class="home-hero-bottom">
-          <!-- Floating Glassmorphic Proof Card -->
-          <article class="home-proof-card">
-            <div class="home-proof-head">
-              <div class="home-proof-thumb">
-                <img src="assets/images/prod-crate-ventilated.png" alt="Sample Ventilated Crate Thumbnail">
-              </div>
-              <div>
-                <p class="home-proof-title">Proof of batch (Sample)</p>
-                <p class="home-proof-sub">ID: BP-CRT-101 · HDPE Logistics Line</p>
-                <p class="home-proof-sub">Wall weight &amp; dimensional lot logged</p>
-              </div>
+      <div class="bp-container">
+        <div class="home-hero-split">
+          <div class="home-hero-copy">
+            <div class="home-hero-kicker">
+              <span class="bp-eyebrow">Bliss Polymers</span>
+              <span class="bp-ed-chip">Manufacturing · Wholesale</span>
             </div>
-            <div class="home-proof-actions">
-              <a class="bp-btn bp-btn-primary bp-btn-sm" href="product-detail.html?id=bp-101">
-                <span>View Product</span>
-                <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-              <a class="bp-btn bp-btn-secondary bp-btn-sm" href="contact.html?product=bp-101#quote">Bulk Quote</a>
-            </div>
-            <div class="home-proof-foot">
-              <span class="home-proof-verified">
-                <span class="home-proof-dot" aria-hidden="true"></span>
-                <span>QA Checked Line</span>
-              </span>
-              <span>MOQ from 200 pcs (Sample)</span>
-            </div>
-          </article>
 
-          <!-- Right Editorial Micro Blurb & CTA -->
-          <div class="home-hero-cta-box">
-            <p class="home-hero-micro-copy">
-              High-tonnage injection &amp; blow moulded plastics crafted for bulk buyers, regional distributors &amp; retail stockists.
+            <h1 class="home-hero-headline">
+              Precision polymer
+              <span>products engineered</span>
+              <span class="bp-muted">for bulk supply.</span>
+            </h1>
+
+            <p class="bp-lead home-hero-lead">
+              Direct-from-plant industrial crates, nestable storage containers, pails, and OEM moulded plastic goods — structured cleanly for bulk buyers, distributors, and retail shops.
             </p>
+
             <div class="bp-cluster">
-              <a class="bp-btn bp-btn-primary" href="products.html">
+              <a class="bp-btn bp-btn-primary bp-btn-lg" href="products.html">
                 <span>Explore Catalogue</span>
                 <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
-              <a class="bp-btn bp-btn-secondary" href="contact.html#quote">Get a Quote</a>
+              <a class="bp-btn bp-btn-secondary bp-btn-lg" href="quote.html">Request Bulk Quote</a>
+            </div>
+
+            <div class="home-hero-meta">
+              <div class="home-hero-audience">
+                <span class="bp-ed-chip">Bulk Buyers</span>
+                <span class="bp-ed-chip">Distributors</span>
+                <span class="bp-ed-chip">Retail Supply</span>
+              </div>
+              <a class="home-hero-scroll" href="#company-intro">Scroll to Overview ↓</a>
             </div>
           </div>
+
+          <div class="home-collage">
+            <div class="home-collage-backdrop" aria-hidden="true"></div>
+
+            <figure class="home-collage-main">
+              <img class="bp-ed-photo" src="assets/images/hero-factory.jpg" alt="Industrial injection moulding floor and automated production presses at Bliss Polymers" loading="eager">
+            </figure>
+
+            <div class="home-collage-disc">
+              <img src="assets/images/prod-crate-ventilated.png" alt="Ventilated folding perforated HDPE industrial crate cutout" loading="eager">
+            </div>
+
+            <div class="home-collage-card">
+              <div class="home-collage-card-head">
+                <span class="home-collage-dot">Direct Manufacturing</span>
+                <span class="bp-index">BP · 01</span>
+              </div>
+              <p class="home-collage-card-title">Wholesale plastic utility &amp; logistics supply — editable MOQs.</p>
+              <a class="home-collage-card-link" href="factory.html">
+                <span>Inspect Factory &amp; Quality</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bp-ed-ribbon home-hero-ribbon" aria-label="Core wholesale highlights">
+          <span class="bp-ed-ribbon-item">Injection &amp; Blow Moulding</span>
+          <span class="bp-ed-ribbon-item">HDPE · PP · Copolymer Grades</span>
+          <span class="bp-ed-ribbon-item">Consistent Wall Tolerance</span>
+          <span class="bp-ed-ribbon-item">Scheduled Bulk Dispatch</span>
         </div>
       </div>
     </section>
 
-    <!-- 01: COMPANY INTRODUCTION & PANORAMIC KPI CAPSULE -->
+    <!-- ==================================================================
+         2. COMPANY INTRODUCTION — POSTER SHOWCASE + CAPSULE KPI PAIR
+         ================================================================== -->
     <section id="company-intro" class="bp-section bp-section-white">
       <div class="bp-container">
         <div class="bp-section-head">
-          <span class="bp-eyebrow">About Us</span>
+          <span class="bp-eyebrow">Company Introduction</span>
           <span class="bp-index">01</span>
         </div>
 
-        <div class="home-about-row" data-bp-reveal>
-          <div class="bp-stack">
-            <h2 class="bp-h2">
-              We engineer wholesale plastics
-              <span class="bp-muted">built for reliability</span>
-            </h2>
-            <p class="bp-lead">
-              Bliss Polymers partners with institutional bulk buyers, warehouse networks, and retail trade counters seeking dependable dimensional tolerance and consistent replenishment cycles.
-            </p>
+        <div class="bp-ed-poster" data-bp-reveal>
+          <span class="bp-ed-poster-blob bp-ed-poster-blob-tr" aria-hidden="true"></span>
+          <span class="bp-ed-poster-blob bp-ed-poster-blob-bl" aria-hidden="true"></span>
+          <span class="bp-ed-poster-blob bp-ed-poster-blob-br" aria-hidden="true"></span>
+
+          <div class="bp-ed-poster-watermark" aria-hidden="true">
+            <span>B</span>
+            <span>L</span>
+            <span>I</span>
+            <span>S</span>
+            <span>S</span>
           </div>
 
-          <div class="home-avatar-cluster">
-            <div class="home-avatar-stack" aria-hidden="true">
-              <span class="home-avatar-item"><img src="assets/images/prod-crate-stack.png" alt=""></span>
-              <span class="home-avatar-item"><img src="assets/images/prod-bucket-pail.png" alt=""></span>
-              <span class="home-avatar-item"><img src="assets/images/prod-pallet-single.png" alt=""></span>
-              <span class="home-avatar-item home-avatar-plus">+</span>
-            </div>
-            <div>
-              <p class="home-proof-title">08 Sample Wholesale Lines</p>
-              <p class="home-proof-sub">BULK BUYERS · DISTRIBUTORS · SHOPS</p>
+          <div class="bp-ed-poster-mark">
+            <span class="bp-ed-poster-mark-title">Bliss Polymers</span>
+            <span class="bp-ed-poster-mark-sub">Manufacturing · Bulk</span>
+          </div>
+
+          <div class="bp-ed-poster-stage">
+            <figure class="bp-ed-poster-frame bp-ed-poster-frame-cutout">
+              <img src="assets/images/prod-crate-stack.png" alt="Stackable heavy-duty HDPE industrial storage containers">
+            </figure>
+          </div>
+
+          <div class="bp-ed-poster-copy">
+            <span class="bp-eyebrow">Built For Volume</span>
+            <h2 class="bp-h3">Dependable polymer products for regular wholesale restocks.</h2>
+            <p class="bp-body">
+              Bliss Polymers focuses on practical, repeatable moulded products — engineered for clean stacking, secure containment, and predictable batch schedules without unnecessary complexity.
+            </p>
+            <div class="bp-cluster">
+              <a class="bp-btn bp-btn-primary bp-btn-sm" href="about.html">
+                <span>About Bliss Polymers</span>
+                <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a class="bp-btn bp-btn-outline bp-btn-sm" href="products.html">View Products</a>
             </div>
           </div>
         </div>
 
-        <!-- Panoramic Factory Capsule + Circular KPI Disc -->
-        <div class="home-kpi-panoramic-row" data-bp-reveal>
-          <div class="home-kpi-panoramic">
-            <div class="home-kpi-panoramic-bg" aria-hidden="true">
-              <img src="assets/images/factory-hall.jpg" alt="">
+        <!-- Split Stadium Capsule + Circular Metric Disc (Reference Pattern) -->
+        <div class="bp-ed-capsule-pair home-intro-kpis" data-bp-reveal>
+          <div class="bp-ed-stadium">
+            <div class="bp-ed-stadium-copy">
+              <span class="bp-micro">Capacity Snapshot · Editable Placeholder</span>
+              <p class="home-kpi-metric">Multi-Line Floor</p>
+              <p class="bp-body">Dedicated injection and blow moulding bays configured for continuous multi-shift bulk runs and palletized stock readiness.</p>
             </div>
-            <div class="home-kpi-panoramic-content">
-              <div class="home-kpi-num-block">
-                <p class="home-kpi-big">40M+</p>
-                <p class="home-kpi-sub">Annual units (placeholder)</p>
-              </div>
-              <div class="home-kpi-copy">
-                <p class="bp-h4">Consistent batch output. Zero supply drops.</p>
-                <p class="bp-micro">Bliss Polymers · Production Capacity</p>
-              </div>
+            <div class="bp-ed-stadium-media">
+              <img class="bp-ed-photo" src="assets/images/factory-hall.jpg" alt="Manufacturing floor bays inside a modern polymer plant" loading="lazy">
             </div>
           </div>
 
-          <div class="home-kpi-disc">
-            <p class="home-kpi-big">99%</p>
-            <p class="home-kpi-sub">On-time dispatch</p>
-            <p class="bp-helper">Editable benchmark KPI</p>
+          <div class="bp-ed-disc">
+            <span class="bp-micro">Sample Lineup</span>
+            <p class="home-kpi-metric">08+</p>
+            <h3 class="bp-h4">Catalogue Lines</h3>
+            <p class="bp-body">Editable specs &amp; MOQ placeholders ready to tailor for your exact SKUs.</p>
+          </div>
+        </div>
+
+        <div class="home-intro-points" data-bp-reveal>
+          <div class="home-intro-row bp-ed-stagger">
+            <span class="bp-index">01</span>
+            <div class="bp-stack">
+              <h3 class="bp-h4">Manufacturer-Direct Supply</h3>
+              <p class="bp-body">Quote straight from the production floor with clear batch planning and transparent wholesale pricing tiers.</p>
+            </div>
+          </div>
+
+          <div class="home-intro-row bp-ed-stagger">
+            <span class="bp-index">02</span>
+            <div class="bp-stack">
+              <h3 class="bp-h4">Trade-Ready Ergonomics</h3>
+              <p class="bp-body">Every crate, container, bucket, and pallet prioritizes stacking interlock, edge finish, and everyday wear durability.</p>
+            </div>
+          </div>
+
+          <div class="home-intro-row bp-ed-stagger">
+            <span class="bp-index">03</span>
+            <div class="bp-stack">
+              <h3 class="bp-h4">Clearly Editable Placeholders</h3>
+              <p class="bp-body">All dimensions, polymers, and MOQs shown are sample templates crafted for straightforward client customization.</p>
+            </div>
+          </div>
+
+          <div class="home-intro-row bp-ed-stagger">
+            <span class="bp-index">04</span>
+            <div class="bp-stack">
+              <h3 class="bp-h4">Long-Term Restock Cadence</h3>
+              <p class="bp-body">Built to support distributors and institutional procurement teams who require consistent shade and fit across repeat orders.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02: CENTERED 3-CIRCLE PRODUCT CATEGORY SHOWCASE CAROUSEL -->
-    <section id="categories" class="bp-section home-showcase-section">
+    <!-- ==================================================================
+         3. PRODUCT CATEGORY CARDS — ORBIT SHOWCASE + 4-COLUMN CATEGORY STRIP
+         ================================================================== -->
+    <section class="bp-section bp-ed-band-sage" data-home-orbit>
       <div class="bp-container">
-        <div class="home-showcase-flanks">
-          <span class="bp-index">(02)</span>
-          <span class="bp-eyebrow">Product Categories (04)</span>
-          <span class="bp-index">(02)</span>
+        <div class="bp-section-head">
+          <span class="bp-eyebrow">Product Categories</span>
+          <span class="bp-index">02</span>
         </div>
 
-        <h2 class="bp-h2 home-showcase-heading" data-bp-reveal>
-          Every shipment begins
-          <span class="bp-muted">with precision tooling.</span>
-        </h2>
+        <div class="bp-section-intro-centered">
+          <h2 class="bp-h2">
+            Four wholesale lines,
+            <span class="bp-muted">built for trade utility.</span>
+          </h2>
+        </div>
 
-        <!-- 3-Circle Interactive Stage -->
-        <div class="home-cat-stage" data-bp-reveal>
-          <button
-            class="home-cat-peek home-cat-peek-prev"
-            type="button"
-            aria-label="Preview previous category"
-            data-home-cat-peek-prev
-          >
-            <img src="assets/images/prod-pallet-single.png" alt="Custom Moulding preview" data-home-cat-prev-img>
+        <div class="bp-ed-orbit">
+          <button class="bp-ed-orbit-side bp-ed-orbit-side-left bp-ed-orbit-side-cutout" type="button" aria-label="Previous category slide" data-orbit-side-left>
+            <img data-orbit-left-img src="assets/images/prod-pallet-single.png" alt="Structural HDPE warehouse pallet cutout">
           </button>
 
-          <div class="home-cat-spotlight">
-            <img
-              class="home-cat-spotlight-img"
-              src="assets/images/prod-crate-ventilated.png"
-              alt="Ventilated folding perforated HDPE industrial plastic crate"
-              data-home-cat-main-img
-            >
-          </div>
-
-          <button
-            class="home-cat-peek home-cat-peek-next"
-            type="button"
-            aria-label="Preview next category"
-            data-home-cat-peek-next
-          >
-            <img src="assets/images/prod-crate-stack.png" alt="Storage Containers preview" data-home-cat-next-img>
-          </button>
-        </div>
-
-        <!-- Category Metadata & Explore CTA -->
-        <div class="home-cat-meta">
-          <span class="bp-eyebrow">Product Line (04)</span>
-          <h3 class="bp-h3" data-home-cat-title>Industrial Crates</h3>
-          <p class="bp-body" data-home-cat-summary>Ventilated folding &amp; attached-lid HDPE crates built for rapid warehouse turnover.</p>
-          <div class="bp-cluster">
-            <a class="bp-btn bp-btn-primary bp-btn-sm" href="products.html?category=crates" data-home-cat-link>
-              <span>Filter This Category</span>
-              <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a class="bp-btn bp-btn-secondary bp-btn-sm" href="products.html">All 08 Sample Lines</a>
-          </div>
-        </div>
-
-        <!-- Carousel Progress + 4 Circular Selector Thumbnails + Arrows -->
-        <div class="home-cat-controls">
-          <div class="home-cat-progress-wrap">
-            <div class="home-cat-progress-track" aria-hidden="true">
-              <div class="home-cat-progress-bar" data-home-cat-progress></div>
+          <div class="bp-ed-orbit-main">
+            <div class="bp-ed-orbit-disc bp-ed-orbit-disc-cutout">
+              <img data-orbit-main-img src="assets/images/prod-crate-ventilated.png" alt="Ventilated folding perforated HDPE industrial plastic crate cutout">
             </div>
-            <span class="bp-index" data-home-cat-index>01 / 04</span>
+
+            <div class="bp-stack">
+              <span class="bp-eyebrow bp-eyebrow-pill" data-orbit-eyebrow>Category (01 / Crates)</span>
+              <h3 class="bp-h3" data-orbit-title>Industrial Crates</h3>
+              <p class="bp-body" data-orbit-desc>
+                Perforated folding and attached-lid HDPE crates designed for ergonomic stacking and high-frequency wholesale logistics.
+              </p>
+              <div class="bp-cluster home-orbit-cta">
+                <a class="bp-btn bp-btn-primary bp-btn-sm" href="products.html?category=crates" data-orbit-link>
+                  <span data-orbit-link-label>Browse Crates</span>
+                  <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div class="home-cat-thumbs" role="tablist" aria-label="Select product category">
-            <button class="home-cat-thumb-btn" type="button" role="tab" aria-selected="true" aria-label="Industrial Crates" data-home-cat-thumb>
-              <img src="assets/images/prod-crate-ventilated.png" alt="">
+          <button class="bp-ed-orbit-side bp-ed-orbit-side-right bp-ed-orbit-side-cutout" type="button" aria-label="Next category slide" data-orbit-side-right>
+            <img data-orbit-right-img src="assets/images/prod-crate-stack.png" alt="Stackable HDPE storage container totes cutout">
+          </button>
+        </div>
+
+        <div class="bp-ed-orbit-controls">
+          <div class="bp-cluster">
+            <span class="bp-index" data-orbit-count>01 / 04</span>
+            <div class="bp-ed-progress" aria-hidden="true">
+              <div class="bp-ed-progress-fill" data-orbit-progress></div>
+            </div>
+          </div>
+
+          <div class="bp-ed-thumbs" aria-label="Select product category">
+            <button class="bp-ed-thumb is-active" type="button" aria-label="Industrial Crates" aria-pressed="true" data-orbit-thumb>
+              <img class="bp-ed-cutout-img" src="assets/images/prod-crate-ventilated.png" alt="">
             </button>
-            <button class="home-cat-thumb-btn" type="button" role="tab" aria-selected="false" aria-label="Storage Containers" data-home-cat-thumb>
-              <img src="assets/images/prod-crate-stack.png" alt="">
+            <button class="bp-ed-thumb" type="button" aria-label="Storage Containers" aria-pressed="false" data-orbit-thumb>
+              <img class="bp-ed-cutout-img" src="assets/images/prod-crate-stack.png" alt="">
             </button>
-            <button class="home-cat-thumb-btn" type="button" role="tab" aria-selected="false" aria-label="Buckets and Drums" data-home-cat-thumb>
-              <img src="assets/images/prod-bucket-pail.png" alt="">
+            <button class="bp-ed-thumb" type="button" aria-label="Buckets &amp; Drums" aria-pressed="false" data-orbit-thumb>
+              <img class="bp-ed-cutout-img" src="assets/images/prod-bucket-pail.png" alt="">
             </button>
-            <button class="home-cat-thumb-btn" type="button" role="tab" aria-selected="false" aria-label="Custom Moulding" data-home-cat-thumb>
-              <img src="assets/images/prod-pallet-single.png" alt="">
+            <button class="bp-ed-thumb" type="button" aria-label="Custom Moulding" aria-pressed="false" data-orbit-thumb>
+              <img class="bp-ed-cutout-img" src="assets/images/prod-pallet-single.png" alt="">
             </button>
           </div>
 
-          <div class="home-cat-arrows">
-            <button class="bp-icon-btn" type="button" aria-label="Previous category" data-home-cat-prev>
+          <div class="bp-cluster">
+            <button class="bp-icon-btn" type="button" aria-label="Previous category" data-orbit-prev>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
-            <button class="bp-icon-btn bp-icon-btn-dark" type="button" aria-label="Next category" data-home-cat-next>
+            <button class="bp-icon-btn bp-icon-btn-dark" type="button" aria-label="Next category" data-orbit-next>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
           </div>
         </div>
+
+        <!-- Direct Scannable 4 Product Category Cards -->
+        <div class="home-cat-strip" data-bp-reveal>
+          <a class="home-cat-card bp-ed-stagger" href="products.html?category=crates">
+            <div class="bp-between">
+              <span class="bp-micro">01 · Crates</span>
+              <span class="bp-ed-chip bp-ed-chip-sage">02 Sample SKUs</span>
+            </div>
+            <div class="home-cat-card-media">
+              <img src="assets/images/prod-crate-ventilated.png" alt="Ventilated folding perforated HDPE industrial crate" loading="lazy">
+            </div>
+            <div class="bp-stack">
+              <h3 class="bp-h4">Industrial Crates</h3>
+              <p class="bp-body">Ventilated collapsible and attached-lid logistics crates.</p>
+            </div>
+            <div class="home-cat-card-foot">
+              <span>Filter Category</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a class="home-cat-card bp-ed-stagger" href="products.html?category=containers">
+            <div class="bp-between">
+              <span class="bp-micro">02 · Containers</span>
+              <span class="bp-ed-chip bp-ed-chip-sage">02 Sample SKUs</span>
+            </div>
+            <div class="home-cat-card-media">
+              <img src="assets/images/prod-crate-stack.png" alt="Stackable HDPE storage container totes" loading="lazy">
+            </div>
+            <div class="bp-stack">
+              <h3 class="bp-h4">Storage Containers</h3>
+              <p class="bp-body">Stack-and-nest distribution totes and wide-mouth HDPE packs.</p>
+            </div>
+            <div class="home-cat-card-foot">
+              <span>Filter Category</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a class="home-cat-card bp-ed-stagger" href="products.html?category=buckets">
+            <div class="bp-between">
+              <span class="bp-micro">03 · Buckets</span>
+              <span class="bp-ed-chip bp-ed-chip-sage">02 Sample SKUs</span>
+            </div>
+            <div class="home-cat-card-media">
+              <img src="assets/images/prod-bucket-pail.png" alt="Tamper-evident polypropylene utility pail" loading="lazy">
+            </div>
+            <div class="bp-stack">
+              <h3 class="bp-h4">Buckets &amp; Drums</h3>
+              <p class="bp-body">Snap-lid copolymer pails and UN-style HMW-HDPE containment drums.</p>
+            </div>
+            <div class="home-cat-card-foot">
+              <span>Filter Category</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a class="home-cat-card bp-ed-stagger" href="products.html?category=custom">
+            <div class="bp-between">
+              <span class="bp-micro">04 · Custom</span>
+              <span class="bp-ed-chip bp-ed-chip-sage">02 Sample SKUs</span>
+            </div>
+            <div class="home-cat-card-media">
+              <img src="assets/images/prod-pallet-single.png" alt="Structural 4-way entry HDPE warehouse pallet" loading="lazy">
+            </div>
+            <div class="bp-stack">
+              <h3 class="bp-h4">Custom Moulding</h3>
+              <p class="bp-body">OEM contract components and heavy-duty flat-deck warehouse pallets.</p>
+            </div>
+            <div class="home-cat-card-foot">
+              <span>Filter Category</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- 03: MANUFACTURING CAPABILITIES + FLOATING SPEC READOUT (REF "THREE WAYS IN") -->
-    <section id="capabilities" class="bp-section bp-section-white">
+    <!-- ==================================================================
+         4. FEATURED PRODUCTS — 4-CARD CUTOUT SHOWCASE (STUDIO GREY BAND)
+         ================================================================== -->
+    <section class="bp-section bp-ed-band-grey">
       <div class="bp-container">
         <div class="bp-section-head">
-          <span class="bp-eyebrow">Manufacturing Capabilities (04)</span>
+          <span class="bp-eyebrow">Featured Products</span>
           <span class="bp-index">03</span>
         </div>
 
-        <div class="home-cap-layout" data-bp-reveal>
-          <div class="bp-stack">
-            <h2 class="bp-h2">
-              Four moulding lines.
-              <span class="bp-muted">One quality standard.</span>
-            </h2>
-            <p class="bp-lead">
-              From repeatable high-tonnage crate presses to custom OEM multi-cavity steel moulds, select a production line to inspect its sample specifications.
-            </p>
-
-            <div class="home-cap-pills" role="tablist" aria-label="Production line selector" data-home-cap-tabs>
-              <button class="home-cap-tab" type="button" role="tab" aria-selected="true" tabindex="0" data-home-cap-tab="injection">
-                Injection Moulding
-              </button>
-              <button class="home-cap-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-home-cap-tab="blow">
-                Blow Moulding
-              </button>
-              <button class="home-cap-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-home-cap-tab="tooling">
-                Custom Tooling
-              </button>
-              <button class="home-cap-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-home-cap-tab="compounding">
-                Resin Blending
-              </button>
-            </div>
-
-            <p class="bp-micro" data-home-cap-caption>
-              01/04 — High-tonnage repeatable presses for crates, pails, pallets &amp; housings.
-            </p>
-          </div>
-
-          <!-- Open Cutout Stage + Floating Specification Card -->
-          <div class="home-cap-stage">
-            <div class="home-cap-visual">
-              <img src="assets/images/prod-crate-ventilated.png" alt="Injection moulded ventilated HDPE crate" data-home-cap-img>
-            </div>
-
-            <article class="home-cap-float-card">
-              <div class="bp-between">
-                <span class="bp-tag bp-tag-sage" data-home-cap-badge>BP-CRT-101 · Line 01</span>
-              </div>
-              <h3 class="bp-h4" data-home-cap-title>Injection Moulding</h3>
-              <div class="home-cap-kv">
-                <div class="home-cap-kv-row">
-                  <span>Capacity (Sample)</span>
-                  <strong data-home-cap-press>180T – 1,200T (Placeholder)</strong>
-                </div>
-                <div class="home-cap-kv-row">
-                  <span>Resins</span>
-                  <strong data-home-cap-resins>HDPE · PP · Copolymer</strong>
-                </div>
-                <div class="home-cap-kv-row">
-                  <span>Tolerance</span>
-                  <strong data-home-cap-tol>±0.20 mm Nominal (Sample)</strong>
-                </div>
-                <div class="home-cap-kv-row">
-                  <span>Run Volume</span>
-                  <strong data-home-cap-moq>200 – 50,000+ pcs / run</strong>
-                </div>
-              </div>
-              <a class="bp-btn bp-btn-primary bp-btn-sm" href="products.html?category=crates" data-home-cap-cta>
-                <span data-home-cap-cta-text>Browse Injection Lines</span>
-                <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04: FEATURED PRODUCTS (SPOTLIGHT TRANSPARENT PNG CARDS) -->
-    <section id="featured-products" class="bp-section">
-      <div class="bp-container">
-        <div class="bp-section-head">
-          <span class="bp-eyebrow">Featured Wholesale Lines</span>
-          <span class="bp-index">04</span>
-        </div>
-
-        <div class="bp-section-intro" data-bp-reveal>
-          <h2 class="bp-h2 home-section-heading-wrap">
-            High-turnover products
-            <span class="bp-muted">ready for bulk dispatch.</span>
+        <div class="bp-section-intro">
+          <h2 class="bp-h2">
+            Core wholesale lines
+            <span class="bp-muted">ready for bulk quote.</span>
           </h2>
-          <a class="bp-btn bp-btn-secondary" href="products.html">
-            <span>View All 8 Sample Products</span>
+          <p class="bp-lead">
+            Editable sample products showcasing standard wholesale SKUs. Inspect specifications or open a prefilled bulk enquiry in one click.
+          </p>
+        </div>
+
+        <div class="home-featured-grid" data-bp-reveal>
+          <!-- Featured Card 1 -->
+          <article class="home-product-card bp-ed-stagger">
+            <div class="bp-between">
+              <span class="bp-tag">Crates</span>
+              <span class="bp-index">BP-CRT-101</span>
+            </div>
+
+            <div class="home-product-media">
+              <img src="assets/images/prod-crate-ventilated.png" alt="Ventilated Folding Crate" loading="lazy">
+            </div>
+
+            <div class="bp-stack">
+              <h3 class="bp-h4">Ventilated Folding Crate</h3>
+              <p class="bp-body">Collapsible perforated HDPE crate designed for cold-chain and space-saving return transport.</p>
+            </div>
+
+            <div class="home-product-specs">
+              <div class="home-product-spec-row">
+                <span>Material (Sample)</span>
+                <strong>Virgin HDPE</strong>
+              </div>
+              <div class="home-product-spec-row">
+                <span>MOQ (Placeholder)</span>
+                <strong>200 pcs</strong>
+              </div>
+            </div>
+
+            <div class="home-product-actions">
+              <a class="bp-btn bp-btn-secondary bp-btn-sm" href="product-detail.html?id=bp-101">View Details</a>
+              <a class="bp-btn bp-btn-primary bp-btn-sm" href="quote.html?product=ventilated-folding-crate&amp;sku=bp-101">Bulk Quote</a>
+            </div>
+          </article>
+
+          <!-- Featured Card 2 -->
+          <article class="home-product-card bp-ed-stagger">
+            <div class="bp-between">
+              <span class="bp-tag">Containers</span>
+              <span class="bp-index">BP-CNT-201</span>
+            </div>
+
+            <div class="home-product-media">
+              <img src="assets/images/prod-crate-stack.png" alt="Heavy-Duty Stack & Nest Tote" loading="lazy">
+            </div>
+
+            <div class="bp-stack">
+              <h3 class="bp-h4">Heavy-Duty Stack &amp; Nest Tote</h3>
+              <p class="bp-body">180-degree rotatable stacking or nesting HDPE tote for warehouse and multi-drop freight.</p>
+            </div>
+
+            <div class="home-product-specs">
+              <div class="home-product-spec-row">
+                <span>Material (Sample)</span>
+                <strong>High-Impact HDPE</strong>
+              </div>
+              <div class="home-product-spec-row">
+                <span>MOQ (Placeholder)</span>
+                <strong>150 pcs</strong>
+              </div>
+            </div>
+
+            <div class="home-product-actions">
+              <a class="bp-btn bp-btn-secondary bp-btn-sm" href="product-detail.html?id=bp-201">View Details</a>
+              <a class="bp-btn bp-btn-primary bp-btn-sm" href="quote.html?product=heavy-duty-stack-nest-tote&amp;sku=bp-201">Bulk Quote</a>
+            </div>
+          </article>
+
+          <!-- Featured Card 3 -->
+          <article class="home-product-card bp-ed-stagger">
+            <div class="bp-between">
+              <span class="bp-tag">Buckets</span>
+              <span class="bp-index">BP-BCK-301</span>
+            </div>
+
+            <div class="home-product-media">
+              <img src="assets/images/prod-bucket-pail.png" alt="Tamper-Evident Utility Pail" loading="lazy">
+            </div>
+
+            <div class="bp-stack">
+              <h3 class="bp-h4">Tamper-Evident Utility Pail</h3>
+              <p class="bp-body">Gasketed snap-on lid PP copolymer pail for coatings, industrial adhesives, and food-grade fill.</p>
+            </div>
+
+            <div class="home-product-specs">
+              <div class="home-product-spec-row">
+                <span>Material (Sample)</span>
+                <strong>Copolymer PP</strong>
+              </div>
+              <div class="home-product-spec-row">
+                <span>MOQ (Placeholder)</span>
+                <strong>300 pcs</strong>
+              </div>
+            </div>
+
+            <div class="home-product-actions">
+              <a class="bp-btn bp-btn-secondary bp-btn-sm" href="product-detail.html?id=bp-301">View Details</a>
+              <a class="bp-btn bp-btn-primary bp-btn-sm" href="quote.html?product=tamper-evident-utility-pail&amp;sku=bp-301">Bulk Quote</a>
+            </div>
+          </article>
+
+          <!-- Featured Card 4 -->
+          <article class="home-product-card bp-ed-stagger">
+            <div class="bp-between">
+              <span class="bp-tag">Custom &amp; Pallets</span>
+              <span class="bp-index">BP-PLT-402</span>
+            </div>
+
+            <div class="home-product-media">
+              <img src="assets/images/prod-pallet-single.png" alt="Flat-Deck Warehouse Pallet" loading="lazy">
+            </div>
+
+            <div class="bp-stack">
+              <h3 class="bp-h4">Flat-Deck Warehouse Pallet</h3>
+              <p class="bp-body">Structural 4-way entry HDPE warehouse pallet built for heavy racking and hygienic storage.</p>
+            </div>
+
+            <div class="home-product-specs">
+              <div class="home-product-spec-row">
+                <span>Material (Sample)</span>
+                <strong>Structural HDPE</strong>
+              </div>
+              <div class="home-product-spec-row">
+                <span>MOQ (Placeholder)</span>
+                <strong>100 pcs</strong>
+              </div>
+            </div>
+
+            <div class="home-product-actions">
+              <a class="bp-btn bp-btn-secondary bp-btn-sm" href="product-detail.html?id=bp-402">View Details</a>
+              <a class="bp-btn bp-btn-primary bp-btn-sm" href="quote.html?product=flat-deck-warehouse-pallet&amp;sku=bp-402">Bulk Quote</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="home-featured-bar">
+          <div class="bp-stack">
+            <h3 class="bp-h4">All 8 sample wholesale SKUs available to filter &amp; inspect</h3>
+            <p class="bp-micro">Includes attached-lid crates, HDPE packs, bulk drums, and OEM injection moulding lines.</p>
+          </div>
+          <a class="bp-btn bp-btn-primary" href="products.html">
+            <span>Open Full Catalogue</span>
             <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </div>
+      </div>
+    </section>
 
-        <div class="bp-grid bp-grid-4" data-bp-reveal>
-          <!-- Featured 1 -->
-          <article class="bp-card bp-card-interactive home-product-card">
-            <div class="bp-between">
-              <span class="bp-tag">Industrial Crates</span>
-              <span class="bp-index">BP-CRT-101</span>
-            </div>
-            <div class="home-product-pedestal">
-              <img src="assets/images/prod-crate-ventilated.png" alt="Ventilated Folding Crate cutout" loading="lazy">
-            </div>
-            <h3 class="bp-h4">Ventilated Folding Crate</h3>
-            <p class="bp-body">Collapsible perforated HDPE crate built for cold-chain and freight return efficiency.</p>
-            <div class="home-product-specs">
-              <div class="home-product-spec-row"><span>Polymer (Sample)</span><strong>Virgin HDPE</strong></div>
-              <div class="home-product-spec-row"><span>Sizes (Placeholder)</span><strong>22L / 52L / 62L</strong></div>
-              <div class="home-product-spec-row"><span>Sample MOQ</span><strong>200 pcs</strong></div>
-            </div>
-            <div class="home-product-actions">
-              <a class="bp-btn bp-btn-secondary bp-btn-sm" href="product-detail.html?id=bp-101">View Details</a>
-              <a class="bp-btn bp-btn-primary bp-btn-sm" href="contact.html?product=bp-101#quote">Bulk Quote</a>
-            </div>
-          </article>
+    <!-- ==================================================================
+         5. MANUFACTURING CAPABILITIES — TABBED SPLIT FRAME (DARK CHARCOAL BAND)
+         ================================================================== -->
+    <section class="bp-section bp-ed-band-dark" data-bp-tabs>
+      <div class="bp-container">
+        <div class="bp-section-head">
+          <span class="bp-eyebrow">Manufacturing Capabilities</span>
+          <span class="bp-index">04</span>
+        </div>
 
-          <!-- Featured 2 -->
-          <article class="bp-card bp-card-interactive home-product-card">
-            <div class="bp-between">
-              <span class="bp-tag">Storage Totes</span>
-              <span class="bp-index">BP-CNT-201</span>
-            </div>
-            <div class="home-product-pedestal">
-              <img src="assets/images/prod-crate-stack.png" alt="Heavy-Duty Stack and Nest Tote cutout" loading="lazy">
-            </div>
-            <h3 class="bp-h4">Stack &amp; Nest Tote</h3>
-            <p class="bp-body">Industrial 180-degree stack-and-nest HDPE boxes for picking &amp; bulk supply.</p>
-            <div class="home-product-specs">
-              <div class="home-product-spec-row"><span>Polymer (Sample)</span><strong>Food-Safe HDPE</strong></div>
-              <div class="home-product-spec-row"><span>Sizes (Placeholder)</span><strong>35L / 55L / 80L</strong></div>
-              <div class="home-product-spec-row"><span>Sample MOQ</span><strong>300 pcs</strong></div>
-            </div>
-            <div class="home-product-actions">
-              <a class="bp-btn bp-btn-secondary bp-btn-sm" href="product-detail.html?id=bp-201">View Details</a>
-              <a class="bp-btn bp-btn-primary bp-btn-sm" href="contact.html?product=bp-201#quote">Bulk Quote</a>
-            </div>
-          </article>
+        <div class="bp-section-intro">
+          <h2 class="bp-h2">
+            Four core processes,
+            <span class="bp-muted">one floor standard.</span>
+          </h2>
 
-          <!-- Featured 3 -->
-          <article class="bp-card bp-card-interactive home-product-card">
-            <div class="bp-between">
-              <span class="bp-tag">Buckets &amp; Drums</span>
-              <span class="bp-index">BP-BKT-301</span>
-            </div>
-            <div class="home-product-pedestal">
-              <img src="assets/images/prod-bucket-pail.png" alt="Tamper-Evident Utility Pail 20L cutout" loading="lazy">
-            </div>
-            <h3 class="bp-h4">Tamper-Evident Pail</h3>
-            <p class="bp-body">Heavy-wall copolymer PP buckets with tear-strip sealed lids for bulk packing.</p>
-            <div class="home-product-specs">
-              <div class="home-product-spec-row"><span>Polymer (Sample)</span><strong>Copolymer PP</strong></div>
-              <div class="home-product-spec-row"><span>Sizes (Placeholder)</span><strong>10L / 20L / 25L</strong></div>
-              <div class="home-product-spec-row"><span>Sample MOQ</span><strong>500 pcs</strong></div>
-            </div>
-            <div class="home-product-actions">
-              <a class="bp-btn bp-btn-secondary bp-btn-sm" href="product-detail.html?id=bp-301">View Details</a>
-              <a class="bp-btn bp-btn-primary bp-btn-sm" href="contact.html?product=bp-301#quote">Bulk Quote</a>
-            </div>
-          </article>
+          <div class="bp-ed-tabs" role="tablist" aria-label="Manufacturing capabilities">
+            <button id="tab-inj" class="bp-ed-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-inj">Injection Moulding</button>
+            <button id="tab-blow" class="bp-ed-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-blow" tabindex="-1">Blow Moulding</button>
+            <button id="tab-oem" class="bp-ed-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-oem" tabindex="-1">Custom Tooling</button>
+            <button id="tab-resin" class="bp-ed-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-resin" tabindex="-1">Resin Blending</button>
+          </div>
+        </div>
 
-          <!-- Featured 4 -->
-          <article class="bp-card bp-card-interactive home-product-card">
-            <div class="bp-between">
-              <span class="bp-tag bp-tag-sage">Custom Moulding</span>
-              <span class="bp-index">BP-PLT-402</span>
+        <!-- Tab 1: Injection -->
+        <div id="panel-inj" class="bp-ed-tab-panel" role="tabpanel" aria-labelledby="tab-inj">
+          <div class="bp-ed-split-frame">
+            <div class="bp-ed-split-main">
+              <div class="bp-ed-split-left">
+                <span class="bp-ed-split-kicker">Capability 01 · High-Tonnage Presses</span>
+                <h3 class="bp-ed-split-word">Injection</h3>
+                <p class="bp-ed-split-desc">
+                  Repeatable horizontal injection moulding for structural crates, pails, pallets, and multi-cavity trade parts with clean flash-trimmed parting lines.
+                </p>
+                <a class="bp-ed-split-cta" href="products.html?category=crates">
+                  <span>Browse Injection Lines</span>
+                  <span class="bp-ed-split-cta-disc" aria-hidden="true">→</span>
+                </a>
+              </div>
+              <div class="bp-ed-split-right">
+                <figure class="bp-ed-split-photo home-split-cutout">
+                  <img src="assets/images/prod-crate-ventilated.png" alt="Injection moulded perforated HDPE crate">
+                </figure>
+              </div>
             </div>
-            <div class="home-product-pedestal">
-              <img src="assets/images/prod-pallet-single.png" alt="Flat-Deck Warehouse Pallet cutout" loading="lazy">
+            <div class="bp-ed-split-dock">
+              <div class="bp-ed-split-thumb" aria-hidden="true">
+                <div class="bp-ed-split-thumb-inner">
+                  <img class="bp-ed-photo" src="assets/images/resin-compounding.jpg" alt="" loading="lazy">
+                </div>
+              </div>
+              <div class="bp-ed-split-notes">
+                <p><strong>Clamping Range (Placeholder)</strong>180T to 1,200T hydraulic &amp; toggle presses for small parts to full pallets.</p>
+                <p><strong>Resins &amp; Tolerance (Sample)</strong>HDPE, PP, and Copolymer runs checked to nominal ±0.20 mm fit.</p>
+              </div>
+              <div class="bp-ed-split-icons">
+                <a class="bp-ed-split-icon-btn" href="https://wa.me/91XXXXXXXXXX?text=Hello%20Bliss%20Polymers%2C%20I%20would%20like%20to%20enquire%20about%20injection%20moulded%20products." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Enquiry">WA</a>
+                <a class="bp-ed-split-icon-btn" href="factory.html" aria-label="Factory Details">QA</a>
+                <a class="bp-ed-split-icon-btn" href="quote.html?product=injection-moulded-crates" aria-label="Request Quote">↗</a>
+              </div>
             </div>
-            <h3 class="bp-h4">Warehouse Pallet</h3>
-            <p class="bp-body">One-piece 4-way entry structural HDPE pallet for racking &amp; export hygiene.</p>
-            <div class="home-product-specs">
-              <div class="home-product-spec-row"><span>Polymer (Sample)</span><strong>Structural HDPE</strong></div>
-              <div class="home-product-spec-row"><span>Sizes (Placeholder)</span><strong>Euro / Ind.</strong></div>
-              <div class="home-product-spec-row"><span>Sample MOQ</span><strong>100 pcs</strong></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Blow Moulding -->
+        <div id="panel-blow" class="bp-ed-tab-panel" role="tabpanel" aria-labelledby="tab-blow" hidden>
+          <div class="bp-ed-split-frame">
+            <div class="bp-ed-split-main">
+              <div class="bp-ed-split-left">
+                <span class="bp-ed-split-kicker">Capability 02 · Uniform Wall Parison</span>
+                <h3 class="bp-ed-split-word">Hollow</h3>
+                <p class="bp-ed-split-desc">
+                  Parison-controlled extrusion blow moulding for square HDPE packs, narrow-mouth containers, and heavy-wall liquid storage drums.
+                </p>
+                <a class="bp-ed-split-cta" href="products.html?category=containers">
+                  <span>Browse Containment</span>
+                  <span class="bp-ed-split-cta-disc" aria-hidden="true">→</span>
+                </a>
+              </div>
+              <div class="bp-ed-split-right">
+                <figure class="bp-ed-split-photo home-split-cutout">
+                  <img src="assets/images/prod-container-hdpe.png" alt="Blow moulded matte white square HDPE container">
+                </figure>
+              </div>
             </div>
-            <div class="home-product-actions">
-              <a class="bp-btn bp-btn-secondary bp-btn-sm" href="product-detail.html?id=bp-402">View Details</a>
-              <a class="bp-btn bp-btn-primary bp-btn-sm" href="contact.html?product=bp-402#quote">Bulk Quote</a>
+            <div class="bp-ed-split-dock">
+              <div class="bp-ed-split-thumb" aria-hidden="true">
+                <div class="bp-ed-split-thumb-inner">
+                  <img src="assets/images/prod-drums-bulk.jpg" alt="" loading="lazy">
+                </div>
+              </div>
+              <div class="bp-ed-split-notes">
+                <p><strong>Polymers Supported (Sample)</strong>HMW-HDPE and Virgin Food/Industrial Grade HDPE resins.</p>
+                <p><strong>Seal &amp; Wall Integrity</strong>Inline neck calibration and routine leak checks across production lots.</p>
+              </div>
+              <div class="bp-ed-split-icons">
+                <a class="bp-ed-split-icon-btn" href="https://wa.me/91XXXXXXXXXX?text=Hello%20Bliss%20Polymers%2C%20I%20would%20like%20to%20enquire%20about%20HDPE%20containers%20and%20drums." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Enquiry">WA</a>
+                <a class="bp-ed-split-icon-btn" href="factory.html" aria-label="Factory Details">QA</a>
+                <a class="bp-ed-split-icon-btn" href="quote.html?product=hdpe-containment-containers" aria-label="Request Quote">↗</a>
+              </div>
             </div>
-          </article>
+          </div>
+        </div>
+
+        <!-- Tab 3: Custom Tooling -->
+        <div id="panel-oem" class="bp-ed-tab-panel" role="tabpanel" aria-labelledby="tab-oem" hidden>
+          <div class="bp-ed-split-frame">
+            <div class="bp-ed-split-main">
+              <div class="bp-ed-split-left">
+                <span class="bp-ed-split-kicker">Capability 03 · OEM &amp; Tooling Support</span>
+                <h3 class="bp-ed-split-word">Custom</h3>
+                <p class="bp-ed-split-desc">
+                  Contract OEM moulding from CAD drawings or physical samples — covering multi-cavity tooling setup, T1 validation, and scheduled call-off batches.
+                </p>
+                <a class="bp-ed-split-cta" href="product-detail.html?id=bp-401">
+                  <span>Inspect OEM Service</span>
+                  <span class="bp-ed-split-cta-disc" aria-hidden="true">→</span>
+                </a>
+              </div>
+              <div class="bp-ed-split-right">
+                <figure class="bp-ed-split-photo home-split-cutout">
+                  <img src="assets/images/prod-moulded-parts.png" alt="Multi-cavity OEM moulded black polymer parts on runner">
+                </figure>
+              </div>
+            </div>
+            <div class="bp-ed-split-dock">
+              <div class="bp-ed-split-thumb" aria-hidden="true">
+                <div class="bp-ed-split-thumb-inner">
+                  <img src="assets/images/factory-qa-caliper.jpg" alt="" loading="lazy">
+                </div>
+              </div>
+              <div class="bp-ed-split-notes">
+                <p><strong>First-Article Review</strong>T1 sample parts measured for dimensional approval prior to mass production.</p>
+                <p><strong>Dedicated Tool Care</strong>Preventive steel mould cleaning, lubrication, and controlled bay storage.</p>
+              </div>
+              <div class="bp-ed-split-icons">
+                <a class="bp-ed-split-icon-btn" href="https://wa.me/91XXXXXXXXXX?text=Hello%20Bliss%20Polymers%2C%20I%20have%20a%20custom%20OEM%20moulding%20requirement." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Enquiry">WA</a>
+                <a class="bp-ed-split-icon-btn" href="factory.html" aria-label="Factory Details">QA</a>
+                <a class="bp-ed-split-icon-btn" href="quote.html?product=custom-oem-moulded-parts&amp;sku=bp-401" aria-label="Request Quote">↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Resin Blending -->
+        <div id="panel-resin" class="bp-ed-tab-panel" role="tabpanel" aria-labelledby="tab-resin" hidden>
+          <div class="bp-ed-split-frame">
+            <div class="bp-ed-split-main">
+              <div class="bp-ed-split-left">
+                <span class="bp-ed-split-kicker">Capability 04 · Shade &amp; Additive Control</span>
+                <h3 class="bp-ed-split-word">Resins</h3>
+                <p class="bp-ed-split-desc">
+                  Consistent masterbatch dosing, UV stabilisation, and tailored colour coding across bulk warehouse fleets so replenishment orders match earlier stock.
+                </p>
+                <a class="bp-ed-split-cta" href="quote.html?product=custom-colour-resin-spec">
+                  <span>Request Material Spec</span>
+                  <span class="bp-ed-split-cta-disc" aria-hidden="true">→</span>
+                </a>
+              </div>
+              <div class="bp-ed-split-right">
+                <figure class="bp-ed-split-photo home-split-cutout">
+                  <img src="assets/images/prod-crate-lidded.png" alt="Colour-matched slate grey attached-lid plastic tote">
+                </figure>
+              </div>
+            </div>
+            <div class="bp-ed-split-dock">
+              <div class="bp-ed-split-thumb" aria-hidden="true">
+                <div class="bp-ed-split-thumb-inner">
+                  <img src="assets/images/resin-compounding.jpg" alt="" loading="lazy">
+                </div>
+              </div>
+              <div class="bp-ed-split-notes">
+                <p><strong>Additive Options (Placeholder)</strong>UV-8 outdoor stabilisation, anti-static additives, and food-contact grades.</p>
+                <p><strong>Fleet Branding Ready</strong>Custom corporate shade matching and mould-embossed logo inserts on qualifying MOQs.</p>
+              </div>
+              <div class="bp-ed-split-icons">
+                <a class="bp-ed-split-icon-btn" href="https://wa.me/91XXXXXXXXXX?text=Hello%20Bliss%20Polymers%2C%20I%20would%20like%20to%20discuss%20custom%20resin%20grades." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Enquiry">WA</a>
+                <a class="bp-ed-split-icon-btn" href="factory.html" aria-label="Factory Details">QA</a>
+                <a class="bp-ed-split-icon-btn" href="quote.html?product=custom-colour-resin-spec" aria-label="Request Quote">↗</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 05: WHY CHOOSE BLISS POLYMERS (ACCORDION + RADIAL HUB DIAGRAM) -->
-    <section id="why-bliss" class="bp-section bp-section-white">
+    <!-- ==================================================================
+         6. WHY CHOOSE BLISS POLYMERS — STICKY LEAD + 4-ROW EDITORIAL DECK
+         ================================================================== -->
+    <section class="bp-section">
       <div class="bp-container">
         <div class="bp-section-head">
-          <span class="bp-eyebrow">Why Choose Bliss Polymers (04)</span>
+          <span class="bp-eyebrow">Why Choose Bliss Polymers</span>
           <span class="bp-index">05</span>
         </div>
 
         <div class="home-why-layout" data-bp-reveal>
-          <div class="bp-stack">
-            <h2 class="bp-h2">
-              Control, not guesswork.
-              <span class="bp-muted">Four guarantees, every lot.</span>
-            </h2>
-            <p class="bp-body">
-              Every bulk shipment follows documented resin selection, calibrated press monitoring, load inspection, and scheduled factory dispatch.
-            </p>
-
-            <div class="home-accordion-card">
-              <div class="home-accordion-head">
-                <span class="bp-tag bp-tag-dark">Bliss Network</span>
-                <span class="bp-micro">Built for repeat B2B orders</span>
-              </div>
-              <div class="bp-accordion" data-bp-accordion>
-                <div class="bp-accordion-item">
-                  <button class="bp-accordion-trigger" type="button" aria-expanded="true" aria-controls="home-why-1">
-                    <span>Uniform Wall Thickness &amp; Weight Tolerance</span>
-                    <span class="bp-accordion-icon" aria-hidden="true"></span>
-                  </button>
-                  <div id="home-why-1" class="bp-accordion-panel">
-                    Automated dosing and closed-loop injection monitoring prevent underweight corners or brittle rims across multi-thousand-unit wholesale lots.
-                  </div>
-                </div>
-
-                <div class="bp-accordion-item">
-                  <button class="bp-accordion-trigger" type="button" aria-expanded="false" aria-controls="home-why-2">
-                    <span>Virgin &amp; Application-Matched Resin Grades</span>
-                    <span class="bp-accordion-icon" aria-hidden="true"></span>
-                  </button>
-                  <div id="home-why-2" class="bp-accordion-panel" hidden>
-                    Select food-contact virgin polypropylene for retail containers or stabilised industrial HDPE and copolymer blends for heavy logistics loads.
-                  </div>
-                </div>
-
-                <div class="bp-accordion-item">
-                  <button class="bp-accordion-trigger" type="button" aria-expanded="false" aria-controls="home-why-3">
-                    <span>Direct Factory Wholesale Pricing</span>
-                    <span class="bp-accordion-icon" aria-hidden="true"></span>
-                  </button>
-                  <div id="home-why-3" class="bp-accordion-panel" hidden>
-                    Eliminate intermediary markups with direct mill-gate pricing tiers structured around carton, pallet, and full-truckload volumes.
-                  </div>
-                </div>
-
-                <div class="bp-accordion-item">
-                  <button class="bp-accordion-trigger" type="button" aria-expanded="false" aria-controls="home-why-4">
-                    <span>Custom Colour, Embossing &amp; OEM Tooling</span>
-                    <span class="bp-accordion-icon" aria-hidden="true"></span>
-                  </button>
-                  <div id="home-why-4" class="bp-accordion-panel" hidden>
-                    Brand-specific masterbatch colours, hot-stamped crate numbering, and dedicated contract mould tooling available for qualifying volume partners.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Radial Supply Hub Diagram (matching Ref Image green hub) -->
-          <div class="home-radial-hub">
-            <div class="home-radial-ring">
-              <div class="home-radial-core">
-                <img src="assets/images/resin-pellets.jpg" alt="Virgin and recycled polymer pellet quality samples">
-              </div>
-            </div>
-            <span class="home-hub-node home-hub-top">01 · Resin QC</span>
-            <span class="home-hub-node home-hub-right">02 · Moulding</span>
-            <span class="home-hub-node home-hub-bottom">03 · Load Test</span>
-            <span class="home-hub-node home-hub-left">04 · Dispatch</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06: FACTORY & QUALITY PREVIEW (DARK CONTRAST WITH REAL LAB & PLANT PHOTOS) -->
-    <section id="factory-preview" class="bp-section bp-section-dark">
-      <div class="bp-container">
-        <div class="bp-section-head">
-          <span class="bp-eyebrow bp-eyebrow-dark">Factory &amp; Quality Preview</span>
-          <span class="bp-index bp-muted-on-dark">06</span>
-        </div>
-
-        <div class="home-factory-grid" data-bp-reveal>
-          <div class="bp-stack">
-            <h2 class="bp-h2 bp-muted-on-dark">
-              <span class="home-dark-emphasis">Tested on the floor</span>
-              before it ships to yours.
-            </h2>
-            <p class="bp-lead bp-muted-on-dark">
-              Every production batch undergoes incoming resin verification, inline vernier caliper checks, and finished-product load inspection prior to wholesale pallet release.
-            </p>
-
-            <div class="home-factory-checks">
-              <div class="home-factory-check">
-                <span class="home-factory-check-label">Incoming Resin MFI &amp; Moisture Check</span>
-                <span class="home-factory-check-val">Per Lot (Placeholder)</span>
-              </div>
-              <div class="home-factory-check">
-                <span class="home-factory-check-label">Vernier Dimensional &amp; Wall Thickness Audit</span>
-                <span class="home-factory-check-val">Hourly Sample (Placeholder)</span>
-              </div>
-              <div class="home-factory-check">
-                <span class="home-factory-check-label">Drop Impact &amp; Static Stack Load Testing</span>
-                <span class="home-factory-check-val">Batch Sign-Off (Placeholder)</span>
-              </div>
-              <div class="home-factory-check">
-                <span class="home-factory-check-label">Lid Fitment &amp; Tamper-Seal Integrity Check</span>
-                <span class="home-factory-check-val">Line Verification (Placeholder)</span>
-              </div>
-            </div>
-
-            <div class="bp-cluster">
-              <a class="bp-btn bp-btn-light" href="factory-quality.html">
-                <span>Explore Factory &amp; Quality</span>
-                <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-              <a class="bp-btn bp-btn-outline-light" href="contact.html#quote">Schedule Sample Dispatch</a>
-            </div>
-          </div>
-
-          <div class="home-factory-collage">
-            <div class="home-factory-photo home-factory-photo-wide">
-              <img src="assets/images/factory-hall.jpg" alt="Industrial plastic injection moulding factory hall with stacked moulded parts" loading="lazy">
-            </div>
-            <div class="home-factory-photo">
-              <img src="assets/images/factory-qa-caliper.jpg" alt="Digital vernier caliper used for dimensional quality inspection" loading="lazy">
-            </div>
-            <div class="home-factory-photo">
-              <img src="assets/images/resin-compounding.jpg" alt="Polymer compounding pellets screened for clean production feed" loading="lazy">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07: WHOLESALE SUPPLY + PRE-FOOTER CUTOUT CTA -->
-    <section id="wholesale-supply" class="bp-section">
-      <div class="bp-container">
-        <div class="bp-section-head">
-          <span class="bp-eyebrow">Wholesale &amp; Bulk Supply</span>
-          <span class="bp-index">07</span>
-        </div>
-
-        <div class="bp-section-intro" data-bp-reveal>
-          <h2 class="bp-h2">
-            Structured bulk supply
-            <span class="bp-muted">for every trade tier.</span>
-          </h2>
-          <p class="bp-lead">
-            Whether procuring single-SKU pallet contracts or mixed wholesale assortments for regional shops, our ordering workflow is built for speed and clarity.
-          </p>
-        </div>
-
-        <div class="bp-grid bp-grid-3" data-bp-reveal>
-          <article class="bp-card home-wholesale-card">
+          <div class="home-why-lead">
             <div class="bp-stack">
-              <div class="bp-between">
-                <span class="bp-tag bp-tag-dark">Tier 01</span>
-                <span class="bp-index">OEM / FTL</span>
-              </div>
-              <h3 class="bp-h4">Bulk Industrial Buyers</h3>
-              <p class="bp-body">Direct factory allocation for manufacturing plants, logistics hubs, and agro-processing units.</p>
-              <ul class="home-wholesale-list">
-                <li>Palletised &amp; full-truckload rate tiers</li>
-                <li>Dedicated production scheduling</li>
-                <li>Custom colour &amp; embossed asset IDs</li>
-              </ul>
+              <h2 class="bp-h2">
+                Reasons wholesale buyers
+                <span class="bp-muted">keep reordering.</span>
+              </h2>
+              <p class="bp-lead">
+                Four operational pillars built around what wholesale procurement officers, regional distributors, and store buyers value most — consistency, clear pricing, and safe transit packing.
+              </p>
             </div>
-            <div class="bp-cluster">
-              <a class="bp-btn bp-btn-primary bp-btn-sm" href="contact.html#quote">Request FTL Quote</a>
-            </div>
-          </article>
 
-          <article class="bp-card home-wholesale-card">
-            <div class="bp-stack">
-              <div class="bp-between">
-                <span class="bp-tag bp-tag-sage">Tier 02</span>
-                <span class="bp-index">Regional Hub</span>
-              </div>
-              <h3 class="bp-h4">Wholesale Distributors</h3>
-              <p class="bp-body">Reliable SKU availability and consolidated dispatches for multi-district trade stockists.</p>
-              <ul class="home-wholesale-list">
-                <li>Mixed-SKU consolidated shipments</li>
-                <li>Consistent carton &amp; sleeve labelling</li>
-                <li>Predictable lead-time replenishment</li>
-              </ul>
-            </div>
-            <div class="bp-cluster">
-              <a class="bp-btn bp-btn-secondary bp-btn-sm" href="contact.html#quote">Distributor Enquiry</a>
-            </div>
-          </article>
+            <figure class="home-why-media bp-ed-photo-wrap">
+              <img class="bp-ed-photo" src="assets/images/prod-storage-bins.jpg" alt="Organized warehouse shelving stacked with plastic storage bins" loading="lazy">
+              <figcaption class="home-why-caption">
+                <span>Wholesale Trade Readiness</span>
+                <span class="bp-index">Direct Dispatch</span>
+              </figcaption>
+            </figure>
+          </div>
 
-          <article class="bp-card home-wholesale-card">
-            <div class="bp-stack">
-              <div class="bp-between">
-                <span class="bp-tag">Tier 03</span>
-                <span class="bp-index">Trade Retail</span>
+          <div class="home-why-deck">
+            <article class="home-why-row bp-ed-stagger">
+              <span class="home-why-num">01</span>
+              <div class="home-why-body">
+                <h3 class="bp-h4">Direct Manufacturer Desk</h3>
+                <p class="bp-body">
+                  Communicate straight with our wholesale coordination desk by quote form, WhatsApp, or email — avoiding unnecessary broker markups.
+                </p>
               </div>
-              <h3 class="bp-h4">Retail &amp; Hardware Shops</h3>
-              <p class="bp-body">Shelf-ready storage totes, utility buckets, and modular dispensers packed for rapid turnover.</p>
-              <ul class="home-wholesale-list">
-                <li>Accessible starter carton MOQs (placeholder)</li>
-                <li>Clean retail-ready nested packing</li>
-                <li>Fast reorder turnaround on core lines</li>
-              </ul>
-            </div>
-            <div class="bp-cluster">
-              <a class="bp-btn bp-btn-outline bp-btn-sm" href="products.html">Browse Shop Lines</a>
-            </div>
-          </article>
-        </div>
+              <span class="home-why-tag">Faster Quotes</span>
+            </article>
 
-        <!-- Pre-Footer Editorial CTA Split with Cutout Product Tower -->
-        <div class="home-prefooter-cta" data-bp-reveal>
-          <div class="bp-stack">
-            <span class="bp-eyebrow">Direct Factory Desk</span>
-            <h2 class="bp-h2">
-              Planning a bulk order?
-              <span class="bp-muted">Put it on the line.</span>
-            </h2>
-            <p class="bp-lead">
-              Share your target SKUs, estimated monthly volume, and delivery city to receive factory-direct wholesale slabs and lead times.
-            </p>
-            <div class="bp-cluster">
-              <a class="bp-btn bp-btn-primary bp-btn-lg" href="contact.html#quote">
+            <article class="home-why-row bp-ed-stagger">
+              <span class="home-why-num">02</span>
+              <div class="home-why-body">
+                <h3 class="bp-h4">Uniform Fit Across Batches</h3>
+                <p class="bp-body">
+                  Process parameter logging and cavity maintenance ensure crates and lids inter-stack cleanly between initial and repeat restock orders.
+                </p>
+              </div>
+              <span class="home-why-tag">Repeat Accuracy</span>
+            </article>
+
+            <article class="home-why-row home-why-row-sage bp-ed-stagger">
+              <span class="home-why-num">03</span>
+              <div class="home-why-body">
+                <h3 class="bp-h4">Visual &amp; Tolerance Inspection</h3>
+                <p class="bp-body">
+                  Random sample weight checks, caliper wall measurements, and edge trim review filter defective pieces out before pallet strapping.
+                </p>
+              </div>
+              <span class="home-why-tag">Lot Verified</span>
+            </article>
+
+            <article class="home-why-row bp-ed-stagger">
+              <span class="home-why-num">04</span>
+              <div class="home-why-body">
+                <h3 class="bp-h4">Consolidated Bulk Packaging</h3>
+                <p class="bp-body">
+                  Stretch-wrapped stacks, strapped pallets, and clear carton manifests speed up bay unloading and inventory verification on arrival.
+                </p>
+              </div>
+              <span class="home-why-tag">Transit Safe</span>
+            </article>
+
+            <div class="home-why-bar">
+              <div>
+                <p class="home-why-bar-title">Planning a multi-line container or store restock?</p>
+                <p class="home-why-bar-meta">Sample MOQs &amp; custom shades discussed directly · Editable wholesale terms</p>
+              </div>
+              <a class="bp-btn bp-btn-light bp-btn-sm" href="quote.html">
                 <span>Request Bulk Quote</span>
                 <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
-              <a class="bp-btn bp-btn-secondary bp-btn-lg" href="products.html">Explore Catalogue</a>
             </div>
-          </div>
-
-          <div class="home-prefooter-visual">
-            <img src="assets/images/prod-crate-tower.png" alt="Stacked wholesale plastic distribution crates on transport dolly" loading="lazy">
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ==================================================================
+         7. FACTORY & QUALITY PREVIEW + WHOLESALE & BULK SUPPLY FLOW (WHITE BAND)
+         ================================================================== -->
+    <section class="bp-section bp-section-white">
+      <div class="bp-container">
+        <div class="bp-section-head">
+          <span class="bp-eyebrow">Factory &amp; Quality Preview</span>
+          <span class="bp-index">06</span>
+        </div>
+
+        <div class="bp-ed-glass-stage" data-bp-reveal>
+          <img class="bp-ed-glass-bg" src="assets/images/factory-hall.jpg" alt="" aria-hidden="true" loading="lazy">
+
+          <div class="bp-ed-glass-card">
+            <div class="bp-ed-glass-top">
+              <span class="bp-ed-glass-eyebrow">Quality Assurance Protocol</span>
+              <span>Production &amp; Lot Review</span>
+            </div>
+
+            <div class="bp-ed-glass-grid">
+              <figure class="bp-ed-glass-window">
+                <img src="assets/images/factory-qa-caliper.jpg" alt="Digital caliper verifying wall thickness of moulded polymer parts" loading="lazy">
+              </figure>
+
+              <div class="bp-ed-glass-copy">
+                <h2 class="bp-ed-glass-title">
+                  Checked by
+                  <span>Measure &amp; Sight</span>
+                </h2>
+                <h3 class="bp-ed-glass-subtitle">Clean raw inputs, disciplined floor cycles, verified dispatches.</h3>
+                <p class="bp-ed-glass-text">
+                  Every wholesale run moves through four clear control gates: dry resin screening prior to hopper feed, stable barrel temperature control, dimensional caliper &amp; weight checks on finished pieces, and counted bundle wrapping before truck loading.
+                </p>
+              </div>
+            </div>
+
+            <div class="bp-ed-glass-foot">
+              <span class="bp-ed-glass-meta">Full stage-by-stage walkthrough available</span>
+              <div class="bp-ed-glass-actions">
+                <a class="bp-ed-glass-pill-out" href="factory.html">Inspect Factory &amp; QA</a>
+                <a class="bp-ed-glass-pill-solid" href="quote.html">Request Bulk Quote</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wholesale & Bulk Supply Architecture -->
+        <div class="home-supply-wrap">
+          <div class="bp-section-intro">
+            <div class="bp-stack">
+              <span class="bp-eyebrow">Wholesale &amp; Bulk Supply</span>
+              <h2 class="bp-h2">
+                Streamlined ordering
+                <span class="bp-muted">from brief to bay.</span>
+              </h2>
+            </div>
+            <p class="bp-lead">
+              Four clear steps for distributors, industrial buyers, and retail stockists planning mixed or full-truck orders.
+            </p>
+          </div>
+
+          <div class="bp-ed-steps" data-bp-reveal>
+            <div class="bp-ed-step bp-ed-stagger">
+              <span class="bp-ed-step-num">01</span>
+              <h3 class="bp-h4">Select Product &amp; Variant</h3>
+              <p class="bp-body">Browse the catalogue, compare placeholder sizes and MOQs, and open your product specification sheet.</p>
+            </div>
+
+            <div class="bp-ed-step bp-ed-stagger">
+              <span class="bp-ed-step-num">02</span>
+              <h3 class="bp-h4">Submit Bulk Brief</h3>
+              <p class="bp-body">Click Request Bulk Quote to pass your product directly into the quotation form with quantity and delivery city.</p>
+            </div>
+
+            <div class="bp-ed-step bp-ed-stagger">
+              <span class="bp-ed-step-num">03</span>
+              <h3 class="bp-h4">Confirm Schedule &amp; Grade</h3>
+              <p class="bp-body">Align polymer grade, custom colours, T1 samples if required, and target dispatch window with our sales desk.</p>
+            </div>
+
+            <div class="bp-ed-step bp-ed-step-sage bp-ed-stagger">
+              <span class="bp-ed-step-num">04</span>
+              <h3 class="bp-h4">Palletized Dispatch</h3>
+              <p class="bp-body">Receive strapped, labelled cartons and pallets counted cleanly for rapid warehouse or counter restocking.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         8. STRONG CALL TO ACTION — DUAL ARCH PORTAL PANEL (SAGE BAND)
+         ================================================================== -->
+    <section class="bp-section bp-ed-band-sage">
+      <div class="bp-container">
+        <div class="bp-ed-arch-panel bp-ed-arch-dark" data-bp-reveal>
+          <div class="bp-ed-arch-copy">
+            <span class="bp-ed-arch-rule" aria-hidden="true"></span>
+            <span class="bp-eyebrow bp-eyebrow-dark">Start Bulk Enquiry</span>
+            <h2 class="bp-h2">
+              Ready to source reliable
+              <span class="bp-muted-on-dark">plastic products at scale?</span>
+            </h2>
+            <p class="bp-body">
+              Send your required SKUs, target quantity, and delivery city for a structured manufacturer quotation — or reach our wholesale desk directly on WhatsApp.
+            </p>
+            <div class="bp-cluster">
+              <a class="bp-btn bp-btn-light bp-btn-lg" href="quote.html">
+                <span>Request Bulk Quote</span>
+                <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a class="bp-btn bp-btn-outline-light bp-btn-lg" href="products.html">Browse Catalogue</a>
+            </div>
+          </div>
+
+          <div class="bp-ed-arch-stage">
+            <span class="bp-ed-arch-backdrop" aria-hidden="true"></span>
+            <figure class="bp-ed-arch-portal bp-ed-arch-portal-tall">
+              <img class="bp-ed-photo" src="assets/images/prod-drums-bulk.jpg" alt="Bulk blue HDPE industrial drums staged for wholesale dispatch" loading="lazy">
+            </figure>
+            <figure class="bp-ed-arch-portal bp-ed-arch-portal-short">
+              <img class="bp-ed-photo" src="assets/images/prod-storage-bins.jpg" alt="Organized storage racks filled with modular plastic bins" loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ========================================================================
-       SHARED FOOTER — DO NOT ALTER STRUCTURE, LABELS, OR URLS
-       ======================================================================== -->
+  <!-- ==================================================================
+       SHARED FOOTER — BLISS-POLYMERS-2 4-PANEL DIRECTORY LAYOUT
+       ================================================================== -->
   <footer class="bp-footer">
     <div class="bp-container">
       <div class="bp-footer-cta">
@@ -861,7 +1083,7 @@
         </div>
 
         <div class="bp-cluster">
-          <a class="bp-btn bp-btn-primary" href="contact.html#quote">
+          <a class="bp-btn bp-btn-primary" href="quote.html">
             <span>Request a Bulk Quote</span>
             <svg class="bp-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -871,110 +1093,147 @@
         </div>
       </div>
 
-      <div class="bp-footer-grid">
-        <div class="bp-footer-about">
-          <a class="bp-brand" href="index.html" aria-label="Bliss Polymers Home">
-            <svg class="bp-brand-mark" viewBox="10 3 80 94" fill="none" aria-hidden="true">
-              <g fill="#171717">
-                <path d="M 34.00 14.56 C 32.87 22.78, 30.00 25.02, 22.50 25.41 L 32.45 36.68 C 33.76 29.28, 36.34 26.71, 44.64 26.60 Z"/>
-                <path d="M 21.15 44.42 C 30.48 46.25, 33.15 49.64, 33.10 58.95 L 44.38 49.79 C 35.26 47.93, 32.48 44.62, 32.60 35.12 Z"/>
-                <circle cx="44.50" cy="16.00" r="10.60"/>
-                <circle cx="23.00" cy="35.00" r="9.60"/>
-                <circle cx="42.50" cy="59.00" r="9.40"/>
-              </g>
-              <g fill="#777777">
-                <circle cx="26.00" cy="16.50" r="4.70"/>
-                <circle cx="24.20" cy="54.00" r="4.70"/>
-              </g>
-              <g fill="#777777">
-                <path d="M 66.00 85.44 C 67.13 77.22, 70.00 74.98, 77.50 74.59 L 67.55 63.32 C 66.24 70.72, 63.66 73.29, 55.36 73.40 Z"/>
-                <path d="M 78.85 55.58 C 69.52 53.75, 66.85 50.36, 66.90 41.05 L 55.62 50.21 C 64.74 52.07, 67.52 55.38, 67.40 64.88 Z"/>
-                <circle cx="55.50" cy="84.00" r="10.60"/>
-                <circle cx="77.00" cy="65.00" r="9.60"/>
-                <circle cx="57.50" cy="41.00" r="9.40"/>
-              </g>
-              <g fill="#171717">
-                <circle cx="74.00" cy="83.50" r="4.70"/>
-                <circle cx="75.80" cy="46.00" r="4.70"/>
-              </g>
-            </svg>
-            <span class="bp-brand-wordmark">
-              <span class="bp-brand-badge">Bliss</span>
-              <span class="bp-brand-secondary"><span class="bp-brand-accent-char">P</span>olymers</span>
-            </span>
-          </a>
-          <p class="bp-footer-desc">
-            Industrial plastic product manufacturer supplying wholesale volumes to bulk buyers, regional distributors, and retail stockists with dependable turnaround.
-          </p>
+      <div class="bp-ed-fgrid">
+        <div class="bp-ed-fbrand">
+          <div class="bp-ed-fbrand-top">
+            <a class="bp-brand" href="index.html" aria-label="Bliss Polymers Home">
+              <svg class="bp-brand-mark" viewBox="10 3 80 94" fill="none" aria-hidden="true">
+                <g fill="#171717">
+                  <path d="M 34.00 14.56 C 32.87 22.78, 30.00 25.02, 22.50 25.41 L 32.45 36.68 C 33.76 29.28, 36.34 26.71, 44.64 26.60 Z"/>
+                  <path d="M 21.15 44.42 C 30.48 46.25, 33.15 49.64, 33.10 58.95 L 44.38 49.79 C 35.26 47.93, 32.48 44.62, 32.60 35.12 Z"/>
+                  <circle cx="44.50" cy="16.00" r="10.60"/>
+                  <circle cx="23.00" cy="35.00" r="9.60"/>
+                  <circle cx="42.50" cy="59.00" r="9.40"/>
+                </g>
+                <g fill="#777777">
+                  <circle cx="26.00" cy="16.50" r="4.70"/>
+                  <circle cx="24.20" cy="54.00" r="4.70"/>
+                </g>
+                <g fill="#777777">
+                  <path d="M 66.00 85.44 C 67.13 77.22, 70.00 74.98, 77.50 74.59 L 67.55 63.32 C 66.24 70.72, 63.66 73.29, 55.36 73.40 Z"/>
+                  <path d="M 78.85 55.58 C 69.52 53.75, 66.85 50.36, 66.90 41.05 L 55.62 50.21 C 64.74 52.07, 67.52 55.38, 67.40 64.88 Z"/>
+                  <circle cx="55.50" cy="84.00" r="10.60"/>
+                  <circle cx="77.00" cy="65.00" r="9.60"/>
+                  <circle cx="57.50" cy="41.00" r="9.40"/>
+                </g>
+                <g fill="#171717">
+                  <circle cx="74.00" cy="83.50" r="4.70"/>
+                  <circle cx="75.80" cy="46.00" r="4.70"/>
+                </g>
+              </svg>
+              <span class="bp-brand-wordmark">
+                <span class="bp-brand-badge">Bliss</span>
+                <span class="bp-brand-secondary"><span class="bp-brand-accent-char">P</span>olymers</span>
+              </span>
+            </a>
+            <p class="bp-footer-desc">
+              Plastic product manufacturing and wholesale supply for bulk buyers, distributors, and retail shops.
+            </p>
+            <div class="bp-ed-fbrand-tags">
+              <span class="bp-ed-chip">Bulk Buyers</span>
+              <span class="bp-ed-chip">Distributors</span>
+              <span class="bp-ed-chip">Retail Shops</span>
+            </div>
+          </div>
+
+          <div>
+            <!-- EDITABLE PLACEHOLDER: Replace 91XXXXXXXXXX with official WhatsApp number -->
+            <a class="bp-btn bp-btn-outline bp-btn-sm" href="https://wa.me/91XXXXXXXXXX?text=Hello%20Bliss%20Polymers%2C%20I%20would%20like%20to%20enquire%20about%20wholesale%20plastic%20products." target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp Desk</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
-        <div>
-          <h3 class="bp-footer-heading">Navigation</h3>
-          <ul class="bp-footer-links">
-            <li><a class="bp-footer-link" href="index.html">Home</a></li>
-            <li><a class="bp-footer-link" href="about.html">About</a></li>
-            <li><a class="bp-footer-link" href="products.html">Products</a></li>
-            <li><a class="bp-footer-link" href="factory-quality.html">Factory &amp; Quality</a></li>
-            <li><a class="bp-footer-link" href="contact.html">Contact</a></li>
+        <div class="bp-ed-fcol">
+          <h3 class="bp-ed-fhead"><span>Navigation</span><span class="bp-index">01</span></h3>
+          <ul class="bp-ed-flist">
+            <li><a class="bp-ed-flink" href="index.html"><span>Home</span><span class="bp-ed-flink-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="bp-ed-flink" href="about.html"><span>About</span><span class="bp-ed-flink-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="bp-ed-flink" href="products.html"><span>Products</span><span class="bp-ed-flink-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="bp-ed-flink" href="factory.html"><span>Factory &amp; Quality</span><span class="bp-ed-flink-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="bp-ed-flink" href="contact.html"><span>Contact</span><span class="bp-ed-flink-arrow" aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
 
-        <div>
-          <h3 class="bp-footer-heading">Wholesale Buyers</h3>
-          <ul class="bp-footer-links">
-            <li><a class="bp-footer-link" href="products.html">Full Product Catalogue</a></li>
-            <li><a class="bp-footer-link" href="factory-quality.html">Quality &amp; Testing</a></li>
-            <li><a class="bp-footer-link" href="contact.html#quote">Bulk Quote Request</a></li>
-            <li><a class="bp-footer-link" href="design-system.html">Design System</a></li>
+        <div class="bp-ed-fcol">
+          <h3 class="bp-ed-fhead"><span>Product Range</span><span class="bp-index">02</span></h3>
+          <ul class="bp-ed-flist">
+            <li><a class="bp-ed-flink" href="products.html?category=crates"><span>Industrial Crates</span><span class="bp-ed-flink-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="bp-ed-flink" href="products.html?category=containers"><span>Storage Containers</span><span class="bp-ed-flink-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="bp-ed-flink" href="products.html?category=buckets"><span>Buckets &amp; Drums</span><span class="bp-ed-flink-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="bp-ed-flink" href="products.html?category=custom"><span>Custom &amp; Pallets</span><span class="bp-ed-flink-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="bp-ed-flink" href="quote.html"><span>Get a Quote</span><span class="bp-ed-flink-arrow" aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
 
-        <div>
-          <h3 class="bp-footer-heading">Contact (Placeholder)</h3>
-          <ul class="bp-footer-links">
-            <li class="bp-footer-contact-item">Plot 42, Industrial Estate, Sector 8<br>City, State 000000</li>
-            <li><a class="bp-footer-link" href="tel:+10000000000">+1 (000) 000-0000</a></li>
-            <li><a class="bp-footer-link" href="mailto:sales@blisspolymers.example">sales@blisspolymers.example</a></li>
-            <li class="bp-footer-contact-item">Mon–Sat · 09:00–18:00</li>
-          </ul>
+        <div class="bp-ed-fcontact">
+          <h3 class="bp-ed-fcontact-head"><span>Contact</span><span class="bp-index">03</span></h3>
+
+          <!-- EDITABLE PLACEHOLDERS: Replace with official company address, phone & email -->
+          <div class="bp-stack">
+            <div class="bp-ed-fcrow">
+              <span class="bp-ed-fcicon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+              </span>
+              <p class="bp-ed-fctext">[Factory Estate Address Placeholder — Update Before Launch]</p>
+            </div>
+
+            <div class="bp-ed-fcrow">
+              <span class="bp-ed-fcicon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.63 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.2a2 2 0 0 1 2.11-.45c.83.3 1.7.51 2.6.63A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <a class="bp-ed-fclink" href="contact.html">+91 XXXXX XXXXX (Editable)</a>
+            </div>
+
+            <div class="bp-ed-fcrow">
+              <span class="bp-ed-fcicon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              </span>
+              <a class="bp-ed-fclink" href="contact.html">sales@blisspolymers.example</a>
+            </div>
+
+            <div class="bp-ed-fcrow">
+              <span class="bp-ed-fcicon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <p class="bp-ed-fctext">Mon–Sat · 09:00 AM – 06:00 PM [Editable]</p>
+            </div>
+          </div>
+
+          <div class="bp-ed-fcfoot">
+            <span class="bp-micro">Editable Plant Contact</span>
+            <a class="bp-ed-fcmap" href="contact.html">Contact Desk ↗</a>
+          </div>
         </div>
       </div>
-
-      <p class="bp-footer-wordmark" aria-hidden="true">
-        <span class="bp-footer-wordmark-badge">Bliss</span>
-        <span class="bp-footer-wordmark-secondary"><span class="bp-footer-wordmark-accent">P</span>olymers</span>
-      </p>
 
       <div class="bp-footer-bottom">
         <p>&copy; <span data-bp-year>2026</span> Bliss Polymers. All rights reserved.</p>
         <div class="bp-footer-legal">
-          <a href="contact.html">Contact Desk</a>
-          <a href="factory-quality.html">Quality Policy</a>
+          <a href="contact.html">Contact</a>
+          <a href="quote.html">Bulk Quote</a>
           <a href="#main-content" data-bp-top>Back to top ↑</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- PLACEHOLDER WHATSAPP NUMBER: Replace 91XXXXXXXXXX with the official Bliss Polymers WhatsApp number -->
+  <!-- FLOATING WHATSAPP BUTTON — EDITABLE PLACEHOLDER NUMBER -->
   <a
-    class="home-wa-float"
-    href="https://wa.me/91XXXXXXXXXX"
+    class="bp-wa-float"
+    href="https://wa.me/91XXXXXXXXXX?text=Hello%20Bliss%20Polymers%2C%20I%20would%20like%20to%20enquire%20about%20bulk%20plastic%20products."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat with Bliss Polymers on WhatsApp"
   >
-    <span class="home-wa-dot" aria-hidden="true"></span>
-    <svg class="home-wa-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M20.5 11.7a8.5 8.5 0 0 1-12.56 7.45L3.5 20.5l1.4-4.32A8.5 8.5 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
-      <path d="M9.4 8.8c.2-.4.4-.4.6-.4h.5c.15 0 .35.05.45.35l.65 1.55c.08.2.04.4-.1.55l-.4.45c-.1.1-.15.25-.05.4.35.6.9 1.25 1.55 1.75.5.4 1.05.65 1.65.85.15.05.3 0 .4-.1l.55-.6c.15-.15.35-.2.55-.1l1.45.7c.2.1.3.25.25.45-.1.7-.55 1.3-1.2 1.55-.55.2-1.3.25-2.65-.25-1.5-.55-2.8-1.55-3.9-2.85-1.05-1.2-1.7-2.4-1.85-3.5-.1-.75.2-1.45.55-1.8Z" fill="currentColor"/>
+    <svg class="bp-wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.37z"/>
     </svg>
-    <span class="home-wa-label">WhatsApp</span>
+    <span class="bp-wa-label">WhatsApp Enquiry</span>
   </a>
 
-  <!-- Shared Master Script (REQUIRED — do NOT overwrite per page) -->
   <script src="js/common.js"></script>
-  <!-- Page-Specific Script -->
   <script src="js/home.js"></script>
 </body>
 </html>

@@ -318,9 +318,9 @@
           isCutout: false
         },
         {
-          src: "assets/images/resin-pellets.jpg",
-          alt: "Virgin and reprocessed HDPE/PP polymer pellets",
-          caption: "Resin Purity Grade",
+          src: "assets/images/resin-compounding.jpg",
+          alt: "Extruded uniform polymer pellets during compounding",
+          caption: "Compounded Resin Grade",
           isCutout: false
         }
       ],

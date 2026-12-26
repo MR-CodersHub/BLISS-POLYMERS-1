@@ -1,19 +1,30 @@
 /* ==========================================================================
    PRODUCT DETAIL PAGE — PAGE-SPECIFIC SCRIPT (product-detail.js)
    ==========================================================================
-   Reads ?id= (or ?product=) from URL, populates spotlight gallery, interactive
-   sizes/variants, specs table, related products, and pre-filled Bulk Quote links.
+   Reads ?id= (or ?product=) from URL, populates cutout/photo gallery,
+   selectable sizes & variations, spec table, related products, WhatsApp link,
+   and passes the selected product cleanly into quote.html?product=... .
    Requires js/products-data.js to be loaded first.
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  const buildQuoteUrl = (productId, variantId) => {
+  const toSlug = (text) =>
+    String(text || "")
+      .toLowerCase()
+      .replace(/&/g, " ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+  const buildQuoteUrl = (product, variant) => {
     const params = new URLSearchParams();
-    params.set("product", productId);
-    if (variantId) params.set("variant", variantId);
-    return `contact.html?${params.toString()}#quote`;
+    params.set("product", toSlug(product.name) || product.id);
+    params.set("sku", product.id);
+    if (variant && variant.id) {
+      params.set("variant", variant.id);
+    }
+    return `quote.html?${params.toString()}`;
   };
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -37,7 +48,10 @@
     const bcProduct = document.querySelector("[data-pd-bc-product]");
     if (bcCategory) {
       bcCategory.textContent = product.categoryLabel;
-      bcCategory.setAttribute("href", `products.html?category=${encodeURIComponent(product.category)}`);
+      bcCategory.setAttribute(
+        "href",
+        `products.html?category=${encodeURIComponent(product.category)}`
+      );
     }
     if (bcProduct) {
       bcProduct.textContent = product.name;
@@ -57,7 +71,7 @@
     setText("[data-pd-lead-time]", product.leadTime);
     setText("[data-pd-packaging]", product.packaging);
 
-    // Gallery Rendering with cutout vs full-bleed photo frame detection
+    // Gallery Rendering
     const mainFrame = document.querySelector("[data-pd-main-frame]");
     const mainImg = document.querySelector("[data-pd-main-img]");
     const captionEl = document.querySelector("[data-pd-caption]");
@@ -81,11 +95,11 @@
           mainImg.classList.add("is-swapping");
         }
       }
-      if (captionEl) {
-        captionEl.textContent = item.caption;
-      }
+      if (captionEl) captionEl.textContent = item.caption;
       if (counterEl) {
-        counterEl.textContent = `${String(index + 1).padStart(2, "0")} / ${String(product.gallery.length).padStart(2, "0")}`;
+        counterEl.textContent = `${String(index + 1).padStart(2, "0")} / ${String(
+          product.gallery.length
+        ).padStart(2, "0")}`;
       }
 
       if (thumbsContainer) {
@@ -117,13 +131,19 @@
     }
     setActiveMedia(0, false);
 
-    // Quote Links Sync
+    // Sync Bulk Quote Links + WhatsApp Links
     const quoteLinks = Array.from(document.querySelectorAll("[data-pd-quote-link]"));
-    const updateQuoteLinks = () => {
-      const href = buildQuoteUrl(product.id, selectedVariant ? selectedVariant.id : "");
-      quoteLinks.forEach((link) => {
-        link.setAttribute("href", href);
-      });
+    const waLinks = Array.from(document.querySelectorAll("[data-pd-wa-link]"));
+
+    const updateActionLinks = () => {
+      const quoteHref = buildQuoteUrl(product, selectedVariant);
+      quoteLinks.forEach((link) => link.setAttribute("href", quoteHref));
+
+      const baseWa = catalog.whatsappUrl || "https://wa.me/91XXXXXXXXXX";
+      const variantText = selectedVariant ? ` (${selectedVariant.label})` : "";
+      const waMsg = `Hello Bliss Polymers, I would like to request a bulk quotation for ${product.name}${variantText} [${product.sku}].`;
+      const waHref = `${baseWa}?text=${encodeURIComponent(waMsg)}`;
+      waLinks.forEach((link) => link.setAttribute("href", waHref));
     };
 
     // Spec Table Renderer
@@ -168,14 +188,15 @@
       setText("[data-pd-moq-highlight]", variant.moq);
 
       if (variantsContainer) {
-        const buttons = variantsContainer.querySelectorAll(".pd-variant-btn");
+        const buttons = variantsContainer.querySelectorAll(".bp-ed-pill-btn");
         buttons.forEach((btn) => {
           const isSelected = btn.getAttribute("data-variant-id") === variant.id;
+          btn.classList.toggle("is-active", isSelected);
           btn.setAttribute("aria-pressed", String(isSelected));
         });
       }
 
-      updateQuoteLinks();
+      updateActionLinks();
       renderSpecTable();
     };
 
@@ -184,7 +205,8 @@
       product.variants.forEach((variant) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "pd-variant-btn";
+        btn.className =
+          "bp-ed-pill-btn" + (variant.id === selectedVariant.id ? " is-active" : "");
         btn.setAttribute("data-variant-id", variant.id);
         btn.setAttribute("aria-pressed", String(variant.id === selectedVariant.id));
         btn.textContent = variant.label;
@@ -202,7 +224,7 @@
       colorsContainer.innerHTML = "";
       product.colors.forEach((color) => {
         const span = document.createElement("span");
-        span.className = "bp-tag";
+        span.className = "bp-ed-chip";
         span.textContent = color;
         colorsContainer.appendChild(span);
       });
@@ -227,7 +249,10 @@
 
       related.forEach((item) => {
         const article = document.createElement("article");
-        article.className = "bp-card bp-card-interactive pd-related-card";
+        article.className = "pd-related-card";
+
+        const topWrap = document.createElement("div");
+        topWrap.className = "bp-stack";
 
         const topMeta = document.createElement("div");
         topMeta.className = "bp-between";
@@ -241,7 +266,8 @@
         topMeta.appendChild(skuTag);
 
         const media = document.createElement("div");
-        media.className = "pd-related-media" + (item.isCutout === false ? " is-photo" : "");
+        media.className =
+          "pd-related-media" + (item.isCutout === false ? " is-photo" : "");
         const img = document.createElement("img");
         img.src = item.primaryImage;
         img.alt = item.primaryAlt;
@@ -256,9 +282,17 @@
         desc.className = "bp-body";
         desc.textContent = item.shortDesc;
 
+        topWrap.appendChild(topMeta);
+        topWrap.appendChild(media);
+        topWrap.appendChild(title);
+        topWrap.appendChild(desc);
+
+        const bottomWrap = document.createElement("div");
+        bottomWrap.className = "bp-stack";
+
         const moqNote = document.createElement("p");
         moqNote.className = "bp-micro";
-        moqNote.textContent = `MOQ: ${item.moq}`;
+        moqNote.textContent = `Sample MOQ: ${item.moq}`;
 
         const actions = document.createElement("div");
         actions.className = "pd-related-actions";
@@ -270,18 +304,17 @@
 
         const quoteBtn = document.createElement("a");
         quoteBtn.className = "bp-btn bp-btn-primary bp-btn-sm";
-        quoteBtn.href = buildQuoteUrl(item.id, "");
+        quoteBtn.href = buildQuoteUrl(item, null);
         quoteBtn.textContent = "Bulk Quote";
 
         actions.appendChild(viewBtn);
         actions.appendChild(quoteBtn);
 
-        article.appendChild(topMeta);
-        article.appendChild(media);
-        article.appendChild(title);
-        article.appendChild(desc);
-        article.appendChild(moqNote);
-        article.appendChild(actions);
+        bottomWrap.appendChild(moqNote);
+        bottomWrap.appendChild(actions);
+
+        article.appendChild(topWrap);
+        article.appendChild(bottomWrap);
 
         relatedContainer.appendChild(article);
       });

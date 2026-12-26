@@ -1,410 +1,360 @@
 /* ==========================================================================
-   PRODUCTS CATALOGUE — ELEVATED SPOTLIGHT DESIGN (products- prefix ONLY)
+   PRODUCTS CATALOGUE PAGE STYLES — UNIQUE PREFIX: products-
+   ==========================================================================
+   Follows Bliss Polymers Master Design System + BLISS-POLYMERS-2 layout:
+   stadium capsule cutout hero, 3-step catalogue strip, white control bar
+   over studio cool grey band, consistent PNG cutout product cards, and
+   closing chamfered procurement callout.
    ========================================================================== */
 
 @keyframes productsCardIn {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes productsFloat {
-  0%, 100% {
     transform: translateY(0);
   }
-  50% {
-    transform: translateY(-6px);
-  }
 }
 
+/* --------------------------------------------------------------------------
+   1. EDITORIAL HERO + VERTICAL STADIUM CAPSULE CUTOUT STAGE
+   -------------------------------------------------------------------------- */
 .products-hero {
-  position: relative;
-  overflow: hidden;
-  padding-top: clamp(2rem, 4.5vw, 3.75rem);
-  padding-bottom: clamp(2rem, 4vw, 3rem);
-  background: radial-gradient(circle at 82% 38%, rgba(208, 211, 195, 0.45) 0%, var(--bp-bg) 60%);
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
 }
 
 .products-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(1.75rem, 4vw, 3.25rem);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(1.75rem, 4vw, 3.75rem);
   align-items: center;
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
-.products-hero-visual {
-  position: relative;
-  border-radius: var(--bp-radius-xl);
-  background: radial-gradient(circle at 50% 48%, var(--bp-white) 0%, rgba(208, 211, 195, 0.55) 100%);
-  border: 1px solid var(--bp-border-subtle);
-  padding: clamp(1.25rem, 2.5vw, 2rem);
+.products-hero-rule {
+  display: block;
+  width: 42px;
+  height: 2px;
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-text);
+}
+
+.products-hero-lead {
+  max-width: 50ch;
+}
+
+.products-quick-links {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 14px;
+  gap: 10px;
+  padding-top: var(--bp-space-2);
 }
 
-.products-hero-cutout {
-  height: 210px;
+.products-capsule-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 24px 20px 8px;
+}
+
+.products-capsule-back {
+  position: absolute;
+  right: 42px;
+  top: 26px;
+  width: min(265px, 76%);
+  height: clamp(340px, 33vw, 435px);
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-sage);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.products-hero-media {
+  position: relative;
+  z-index: 1;
+  width: min(275px, 80%);
+  height: clamp(375px, 36vw, 470px);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: var(--bp-radius-pill);
+  overflow: hidden;
+  background-color: var(--bp-white);
+  border: 1px solid var(--bp-light-grey);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.products-hero-cutout img {
-  max-height: 100%;
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 26px rgba(23, 23, 23, 0.2));
-  animation: productsFloat 5.6s ease-in-out infinite;
-}
-
-.products-hero-note-bar {
+.products-hero-media img {
   width: 100%;
-  padding: 14px 16px;
-  border-radius: var(--bp-radius-lg);
-  background-color: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--bp-border-subtle);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(23, 23, 23, 0.18));
+  transition: transform var(--bp-duration-slow) var(--bp-ease);
 }
 
-/* Filter & Search Bar with Thumbnail Pills */
+.products-capsule-stage:hover .products-hero-media img {
+  transform: scale(1.035);
+}
+
+.products-hero-badge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: var(--bp-radius-lg);
+  background-color: var(--bp-dark-grey);
+  color: var(--bp-white);
+  box-shadow: 0 16px 32px rgba(23, 23, 23, 0.16);
+}
+
+.products-hero-badge .bp-micro {
+  color: var(--bp-sage);
+}
+
+.products-hero-badge strong {
+  font-size: var(--bp-text-sm);
+  font-weight: var(--bp-weight-semibold);
+  color: var(--bp-white);
+}
+
+/* --------------------------------------------------------------------------
+   2. TOOLBAR (FILTER PILLS + KEYWORD SEARCH + LIVE COUNT)
+   -------------------------------------------------------------------------- */
 .products-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bp-space-4);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--bp-radius-xl);
+  background-color: var(--bp-white);
+  border: 1px solid transparent;
+}
+
+.products-toolbar-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--bp-space-4);
-  padding: clamp(1rem, 2vw, 1.35rem);
-  border-radius: var(--bp-radius-xl);
-  background-color: var(--bp-white);
-  border: 1px solid var(--bp-border-subtle);
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 
-.products-filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+.products-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 340px;
 }
 
-.products-filter-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 16px 7px 8px;
+.products-search-input {
+  width: 100%;
+  padding: 11px 16px;
   border-radius: var(--bp-radius-pill);
   border: 1px solid var(--bp-light-grey);
   background-color: var(--bp-bg);
   font-size: var(--bp-text-sm);
-  font-weight: var(--bp-weight-medium);
-  color: var(--bp-text-secondary);
-  transition: background-color var(--bp-duration-fast) var(--bp-ease), color var(--bp-duration-fast) var(--bp-ease), border-color var(--bp-duration-fast) var(--bp-ease), transform var(--bp-duration-fast) var(--bp-ease);
-}
-
-.products-filter-thumb {
-  width: 26px;
-  height: 26px;
-  border-radius: var(--bp-radius-pill);
-  background-color: var(--bp-white);
-  padding: 3px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.products-filter-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.products-filter-btn:hover {
-  border-color: var(--bp-text);
   color: var(--bp-text);
-  transform: translateY(-1px);
+  transition: border-color var(--bp-duration-fast) var(--bp-ease), background-color var(--bp-duration-fast) var(--bp-ease);
 }
 
-.products-filter-btn.is-active,
-.products-filter-btn[aria-pressed="true"] {
-  background-color: var(--bp-text);
+.products-search-input:focus {
+  outline: none;
   border-color: var(--bp-text);
-  color: var(--bp-white);
+  background-color: var(--bp-white);
 }
 
-.products-controls-right {
+.products-toolbar-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--bp-space-3);
+  padding-top: var(--bp-space-3);
+  border-top: 1px solid var(--bp-border-subtle);
 }
 
-.products-search-wrap {
-  min-width: 230px;
-}
-
-.products-search-input {
-  padding-block: 10px;
-  padding-inline: 16px;
-  border-radius: var(--bp-radius-pill);
-}
-
-.products-count {
-  font-size: var(--bp-text-xs);
-  font-weight: var(--bp-weight-medium);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bp-text-secondary);
-  white-space: nowrap;
-}
-
-/* Catalogue Grid & Elevated Spotlight Product Cards */
+/* --------------------------------------------------------------------------
+   3. PRODUCT GRID & CONSISTENT PNG CUTOUT CARDS
+   -------------------------------------------------------------------------- */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.2vw, 1.85rem);
+  gap: clamp(1rem, 2.2vw, 1.5rem);
 }
 
 .products-card {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  min-width: 0;
-  animation: productsCardIn 0.4s var(--bp-ease) both;
+  justify-content: space-between;
+  gap: var(--bp-space-4);
+  padding: clamp(1.25rem, 2.2vw, 1.65rem);
+  border-radius: var(--bp-radius-xl);
+  background-color: var(--bp-white);
+  border: 1px solid transparent;
+  animation: productsCardIn 320ms var(--bp-ease) both;
+  transition:
+    transform var(--bp-duration) var(--bp-ease),
+    border-color var(--bp-duration) var(--bp-ease),
+    box-shadow var(--bp-duration) var(--bp-ease);
 }
 
 .products-card[hidden] {
   display: none;
 }
 
-.products-card .bp-between {
-  flex-wrap: nowrap;
-  gap: 8px;
+.products-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bp-dark-grey);
+  box-shadow: 0 18px 38px rgba(23, 23, 23, 0.09);
 }
 
-.products-card .bp-index {
-  white-space: nowrap;
-}
-
-/* Circular Spotlight Pedestal for Transparent PNG Cutouts */
-.products-spotlight {
+.products-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  height: 220px;
   border-radius: var(--bp-radius-lg);
-  background: radial-gradient(circle at 50% 46%, var(--bp-white) 0%, #EAEAE4 72%, rgba(208, 211, 195, 0.42) 100%);
+  background-color: var(--bp-bg);
   border: 1px solid var(--bp-border-subtle);
-  padding: 20px;
+  padding: var(--bp-space-5);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
 }
 
-.products-spotlight img {
-  width: 92%;
-  height: 92%;
+.products-media img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 18px 24px rgba(23, 23, 23, 0.16));
-  transition: transform 350ms var(--bp-ease), filter 350ms var(--bp-ease);
+  filter: drop-shadow(0 14px 18px rgba(23, 23, 23, 0.16));
+  transition: transform var(--bp-duration-slow) var(--bp-ease);
 }
 
-.products-spotlight.is-photo {
+.products-media.is-photo {
   padding: 0;
   background-color: var(--bp-ref-grey);
 }
 
-.products-spotlight.is-photo img {
-  width: 100%;
-  height: 100%;
+.products-media.is-photo img {
   object-fit: cover;
-  filter: none;
+  filter: saturate(0.45) contrast(1.04);
 }
 
-.products-card:hover .products-spotlight:not(.is-photo) img {
-  transform: translateY(-6px) scale(1.045);
-  filter: drop-shadow(0 24px 30px rgba(23, 23, 23, 0.22));
+.products-card:hover .products-media img {
+  transform: scale(1.06);
 }
 
-.products-card:hover .products-spotlight.is-photo img {
-  transform: scale(1.035);
+.products-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.products-card-header {
+.products-specs {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.products-card-specs {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding-block: var(--bp-space-3);
-  border-top: 1px solid var(--bp-border-subtle);
-  border-bottom: 1px solid var(--bp-border-subtle);
+  padding: 12px 14px;
+  border-radius: var(--bp-radius-md);
+  background-color: var(--bp-bg);
   font-size: var(--bp-text-xs);
+  color: var(--bp-dark-grey);
 }
 
-.products-spec-line {
+.products-spec-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
 }
 
-.products-spec-key {
-  color: var(--bp-text-secondary);
-}
-
-.products-spec-val {
-  font-weight: var(--bp-weight-medium);
+.products-spec-row strong {
   color: var(--bp-text);
+  font-weight: var(--bp-weight-semibold);
   text-align: right;
 }
 
-.products-card-actions {
-  margin-top: auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.products-actions {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+  padding-top: var(--bp-space-3);
+  border-top: 1px solid var(--bp-border-subtle);
 }
 
-/* Empty State */
+.products-actions .bp-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
 .products-empty {
-  padding: clamp(2.5rem, 5vw, 4rem);
-  border-radius: var(--bp-radius-xl);
-  border: 1px dashed var(--bp-light-grey);
-  background-color: var(--bp-white);
-  text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--bp-space-4);
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: var(--bp-radius-xl);
+  background-color: var(--bp-white);
+  margin-top: var(--bp-space-4);
 }
 
 .products-empty[hidden] {
   display: none;
 }
 
-/* Bulk Customisation Banner */
-.products-bulk-banner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: clamp(1.5rem, 3.5vw, 3rem);
-  align-items: center;
-  padding: clamp(1.75rem, 3.5vw, 2.75rem);
-  border-radius: var(--bp-radius-xl);
-  background: linear-gradient(125deg, var(--bp-sage) 0%, var(--bp-white) 100%);
-  border: 1px solid var(--bp-border-subtle);
+.products-chamfer-media {
+  aspect-ratio: 4 / 3;
 }
 
-.products-bulk-visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.products-bulk-visual img {
-  max-height: 210px;
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 24px rgba(23, 23, 23, 0.16));
-}
-
-/* Floating WhatsApp Button */
-.products-wa-float {
-  position: fixed;
-  right: clamp(16px, 2.4vw, 28px);
-  bottom: clamp(16px, 2.4vw, 28px);
-  z-index: 95;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  border-radius: var(--bp-radius-pill);
-  background-color: var(--bp-text);
-  color: var(--bp-white);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: var(--bp-text-sm);
-  font-weight: var(--bp-weight-medium);
-  transition: background-color var(--bp-duration-fast) var(--bp-ease), transform var(--bp-duration-fast) var(--bp-ease);
-}
-
-.products-wa-float:hover {
-  background-color: var(--bp-dark-grey);
-  transform: translateY(-2px);
-}
-
-.products-wa-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--bp-radius-pill);
-  background-color: var(--bp-sage);
-  flex-shrink: 0;
-}
-
-.products-wa-icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-.products-hero-grid > *,
-.products-bulk-banner > * {
-  min-width: 0;
-}
-
+/* --------------------------------------------------------------------------
+   4. RESPONSIVE ADJUSTMENTS
+   -------------------------------------------------------------------------- */
 @media (max-width: 1080px) {
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .products-hero-grid,
-  .products-bulk-banner {
+@media (max-width: 900px) {
+  .products-hero-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .products-capsule-stage {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 0 18px 0;
+  }
+
+  .products-capsule-back {
+    display: none;
+  }
+
+  .products-hero-media {
+    width: 100%;
+    height: 290px;
+    border-radius: var(--bp-radius-xl);
+  }
+
+  .products-hero-badge {
+    position: static;
+    margin-top: 12px;
+    width: 100%;
   }
 }
 
 @media (max-width: 680px) {
-  .products-grid,
-  .products-card-actions {
+  .products-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .products-search-wrap,
-  .products-controls-right {
+  .products-search-wrap {
+    max-width: none;
     width: 100%;
-    min-width: 0;
-  }
-
-  .products-wa-label,
-  .products-wa-dot {
-    display: none;
-  }
-
-  .products-wa-float {
-    width: 50px;
-    height: 50px;
-    padding: 0;
-    justify-content: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .products-card,
-  .products-hero-cutout img {
-    animation: none !important;
   }
 }

@@ -1,240 +1,171 @@
 /* ==========================================================================
-   HOME PAGE — ELEVATED INTERACTIVE CONTROLS (home.js)
+   HOME PAGE SCRIPT (home.js)
    ==========================================================================
    Powers:
-   1. Centered 3-Circle Product Category Showcase Carousel
-   2. Interactive Capabilities Selector + Floating Spec Readout Card
+   1. Centered Circular Category Orbit Showcase ([data-home-orbit])
+   2. Segmented Manufacturing Capabilities Tabs ([data-bp-tabs])
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  const CATEGORY_SLIDES = [
-    {
-      id: "crates",
-      title: "Industrial Crates",
-      eyebrow: "Product Line (04)",
-      summary: "Ventilated folding & attached-lid HDPE crates built for rapid warehouse turnover.",
-      img: "assets/images/prod-crate-ventilated.png",
-      alt: "Ventilated folding perforated HDPE industrial plastic crate",
-      href: "products.html?category=crates"
-    },
-    {
-      id: "containers",
-      title: "Storage Containers",
-      eyebrow: "Product Line (04)",
-      summary: "Stack-and-nest distribution totes & matte HDPE packs for retail and bulk trade.",
-      img: "assets/images/prod-crate-stack.png",
-      alt: "Heavy-duty grey stack-and-nest HDPE industrial storage totes",
-      href: "products.html?category=containers"
-    },
-    {
-      id: "buckets",
-      title: "Buckets & Drums",
-      eyebrow: "Product Line (04)",
-      summary: "Tamper-evident PP pails & bulk HMW-HDPE containment for paints, chemicals & food.",
-      img: "assets/images/prod-bucket-pail.png",
-      alt: "Unbranded 20L tamper-evident polypropylene utility bucket",
-      href: "products.html?category=buckets"
-    },
-    {
-      id: "custom",
-      title: "Custom Moulding",
-      eyebrow: "Product Line (04)",
-      summary: "Multi-cavity OEM moulded components & structural flat-deck HDPE warehouse pallets.",
-      img: "assets/images/prod-pallet-single.png",
-      alt: "Heavy-duty charcoal and blue structural HDPE warehouse pallet",
-      href: "products.html?category=custom"
-    }
-  ];
+  function initTabs() {
+    document.querySelectorAll("[data-bp-tabs]").forEach((group) => {
+      const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+      const panels = tabs
+        .map((t) => document.getElementById(t.getAttribute("aria-controls")))
+        .filter(Boolean);
 
-  const CAPABILITY_SPECS = {
-    injection: {
-      caption: "01/04 — High-tonnage repeatable presses for crates, pails, pallets & housings.",
-      badge: "BP-CRT-101 · Line 01",
-      title: "Injection Moulding",
-      img: "assets/images/prod-crate-ventilated.png",
-      alt: "Injection moulded ventilated HDPE crate",
-      press: "180T – 1,200T (Placeholder)",
-      resins: "HDPE · PP · Copolymer",
-      tolerance: "±0.20 mm Nominal (Sample)",
-      moq: "200 – 50,000+ pcs / run",
-      ctaHref: "products.html?category=crates",
-      ctaLabel: "Browse Injection Lines"
-    },
-    blow: {
-      caption: "02/04 — Parison-controlled blow moulding for liquid packs, drums & IBC liners.",
-      badge: "BP-CNT-202 · Line 02",
-      title: "Blow Moulding",
-      img: "assets/images/prod-container-hdpe.png",
-      alt: "Blow moulded matte white square HDPE container",
-      press: "Accumulation & Continuous Heads",
-      resins: "HMW-HDPE · Virgin HDPE",
-      tolerance: "100% Inline Leak Check",
-      moq: "100 – 15,000+ pcs / run",
-      ctaHref: "products.html?category=buckets",
-      ctaLabel: "Browse Containment Lines"
-    },
-    tooling: {
-      caption: "03/04 — DFM engineering, multi-cavity steel moulds & OEM contract scheduling.",
-      badge: "BP-CST-401 · Line 03",
-      title: "Custom Tooling & OEM",
-      img: "assets/images/prod-moulded-parts.png",
-      alt: "Twin cavity injection moulded black OEM parts on runner",
-      press: "CAD STEP/IGES & T1 Samples",
-      resins: "ABS · Nylon · PP · HDPE",
-      tolerance: "±0.15 mm Precision Class",
-      moq: "500 – 1,000+ pcs (Sample MOQ)",
-      ctaHref: "contact.html?product=bp-401#quote",
-      ctaLabel: "Discuss Custom Mould"
-    },
-    compounding: {
-      caption: "04/04 — Custom masterbatch dosing, UV stabilisation & virgin/recycled balancing.",
-      badge: "QA-RESIN · Line 04",
-      title: "Resin & Colour Blending",
-      img: "assets/images/prod-crate-lidded.png",
-      alt: "Slate grey colour-matched attached-lid storage tote",
-      press: "Gravimetric Auto-Dosing",
-      resins: "UV-8 · Food-Grade · Anti-Static",
-      tolerance: "Custom Shade Match on MOQ",
-      moq: "Embossing & Pad Print Ready",
-      ctaHref: "contact.html#quote",
-      ctaLabel: "Request Material Spec"
-    }
-  };
+      const activate = (index) => {
+        tabs.forEach((tab, idx) => {
+          const selected = idx === index;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (panels[idx]) panels[idx].hidden = !selected;
+        });
+      };
 
-  function triggerSwap(el) {
-    if (!el) return;
-    el.classList.remove("is-swapping");
-    void el.offsetWidth;
-    el.classList.add("is-swapping");
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => activate(idx));
+        tab.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            const next = (idx + 1) % tabs.length;
+            activate(next);
+            tabs[next].focus();
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            const prev = (idx - 1 + tabs.length) % tabs.length;
+            activate(prev);
+            tabs[prev].focus();
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            activate(0);
+            tabs[0].focus();
+          } else if (event.key === "End") {
+            event.preventDefault();
+            const last = tabs.length - 1;
+            activate(last);
+            tabs[last].focus();
+          }
+        });
+      });
+    });
   }
 
-  function initCategoryCarousel() {
-    const mainImg = document.querySelector("[data-home-cat-main-img]");
-    const prevPeekImg = document.querySelector("[data-home-cat-prev-img]");
-    const nextPeekImg = document.querySelector("[data-home-cat-next-img]");
-    const titleEl = document.querySelector("[data-home-cat-title]");
-    const summaryEl = document.querySelector("[data-home-cat-summary]");
-    const countEl = document.querySelector("[data-home-cat-index]");
-    const progressEl = document.querySelector("[data-home-cat-progress]");
-    const linkEl = document.querySelector("[data-home-cat-link]");
-    const thumbBtns = Array.from(document.querySelectorAll("[data-home-cat-thumb]"));
-    const prevBtn = document.querySelector("[data-home-cat-prev]");
-    const nextBtn = document.querySelector("[data-home-cat-next]");
+  function initCategoryOrbit() {
+    const root = document.querySelector("[data-home-orbit]");
+    if (!root) return;
 
-    if (!mainImg || thumbBtns.length === 0) return;
-
-    let activeIndex = 0;
-
-    const renderSlide = (idx) => {
-      const len = CATEGORY_SLIDES.length;
-      activeIndex = ((idx % len) + len) % len;
-      const slide = CATEGORY_SLIDES[activeIndex];
-      const prevSlide = CATEGORY_SLIDES[(activeIndex - 1 + len) % len];
-      const nextSlide = CATEGORY_SLIDES[(activeIndex + 1) % len];
-
-      mainImg.src = slide.img;
-      mainImg.alt = slide.alt;
-      triggerSwap(mainImg);
-
-      if (prevPeekImg) {
-        prevPeekImg.src = prevSlide.img;
-        prevPeekImg.alt = prevSlide.title;
+    const slides = [
+      {
+        src: "assets/images/prod-crate-ventilated.png",
+        alt: "Ventilated folding perforated HDPE industrial plastic crate cutout",
+        eyebrow: "Category (01 / Crates)",
+        title: "Industrial Crates",
+        desc: "Perforated folding and attached-lid HDPE crates designed for ergonomic stacking and high-frequency wholesale logistics.",
+        href: "products.html?category=crates",
+        ctaLabel: "Browse Crates"
+      },
+      {
+        src: "assets/images/prod-crate-stack.png",
+        alt: "Heavy-duty grey stack-and-nest HDPE industrial storage containers",
+        eyebrow: "Category (02 / Containers)",
+        title: "Storage Containers",
+        desc: "Heavy-duty stackable and nestable totes plus modular HDPE containers for retail stockists and distribution centres.",
+        href: "products.html?category=containers",
+        ctaLabel: "Browse Containers"
+      },
+      {
+        src: "assets/images/prod-bucket-pail.png",
+        alt: "Unbranded 20L tamper-evident polypropylene utility bucket",
+        eyebrow: "Category (03 / Buckets & Drums)",
+        title: "Buckets & Drums",
+        desc: "Tamper-evident copolymer PP pails and heavy-wall HMW-HDPE drums built for paints, lubricants, agro, and food processing.",
+        href: "products.html?category=buckets",
+        ctaLabel: "Browse Buckets & Drums"
+      },
+      {
+        src: "assets/images/prod-pallet-single.png",
+        alt: "Charcoal and blue structural 4-way entry HDPE warehouse pallet",
+        eyebrow: "Category (04 / Custom & Pallets)",
+        title: "Custom & Pallets",
+        desc: "Client-specific OEM injection moulding contracts and structural flat-deck HDPE pallets built for rack and floor storage.",
+        href: "products.html?category=custom",
+        ctaLabel: "Browse Custom & Pallets"
       }
-      if (nextPeekImg) {
-        nextPeekImg.src = nextSlide.img;
-        nextPeekImg.alt = nextSlide.title;
-      }
-      if (titleEl) titleEl.textContent = slide.title;
-      if (summaryEl) summaryEl.textContent = slide.summary;
-      if (countEl) countEl.textContent = `0${activeIndex + 1} / 0${len}`;
-      if (progressEl) progressEl.style.width = `${((activeIndex + 1) / len) * 100}%`;
-      if (linkEl) linkEl.setAttribute("href", slide.href);
+    ];
 
-      thumbBtns.forEach((btn, i) => {
-        btn.setAttribute("aria-selected", String(i === activeIndex));
+    const mainImg = root.querySelector("[data-orbit-main-img]");
+    const leftImg = root.querySelector("[data-orbit-left-img]");
+    const rightImg = root.querySelector("[data-orbit-right-img]");
+    const eyebrowEl = root.querySelector("[data-orbit-eyebrow]");
+    const titleEl = root.querySelector("[data-orbit-title]");
+    const descEl = root.querySelector("[data-orbit-desc]");
+    const linkEl = root.querySelector("[data-orbit-link]");
+    const linkLabelEl = root.querySelector("[data-orbit-link-label]");
+    const countEl = root.querySelector("[data-orbit-count]");
+    const progressEl = root.querySelector("[data-orbit-progress]");
+    const prevBtn = root.querySelector("[data-orbit-prev]");
+    const nextBtn = root.querySelector("[data-orbit-next]");
+    const sideLeftBtn = root.querySelector("[data-orbit-side-left]");
+    const sideRightBtn = root.querySelector("[data-orbit-side-right]");
+    const thumbs = Array.from(root.querySelectorAll("[data-orbit-thumb]"));
+
+    let current = 0;
+
+    const triggerSwap = (el) => {
+      if (!el) return;
+      el.classList.remove("is-swapping");
+      void el.offsetWidth;
+      el.classList.add("is-swapping");
+    };
+
+    const render = (index, animate) => {
+      current = (index + slides.length) % slides.length;
+      const prevIdx = (current - 1 + slides.length) % slides.length;
+      const nextIdx = (current + 1) % slides.length;
+      const active = slides[current];
+
+      if (mainImg) {
+        mainImg.src = active.src;
+        mainImg.alt = active.alt;
+        if (animate) triggerSwap(mainImg);
+      }
+      if (leftImg) {
+        leftImg.src = slides[prevIdx].src;
+        leftImg.alt = slides[prevIdx].alt;
+      }
+      if (rightImg) {
+        rightImg.src = slides[nextIdx].src;
+        rightImg.alt = slides[nextIdx].alt;
+      }
+      if (eyebrowEl) eyebrowEl.textContent = active.eyebrow;
+      if (titleEl) titleEl.textContent = active.title;
+      if (descEl) descEl.textContent = active.desc;
+      if (linkEl) linkEl.setAttribute("href", active.href);
+      if (linkLabelEl) linkLabelEl.textContent = active.ctaLabel;
+      if (countEl) countEl.textContent = `0${current + 1} / 0${slides.length}`;
+      if (progressEl) progressEl.style.width = `${((current + 1) / slides.length) * 100}%`;
+
+      thumbs.forEach((btn, idx) => {
+        const isCurrent = idx === current;
+        btn.classList.toggle("is-active", isCurrent);
+        btn.setAttribute("aria-pressed", String(isCurrent));
       });
     };
 
-    thumbBtns.forEach((btn, idx) => {
-      btn.addEventListener("click", () => renderSlide(idx));
-    });
+    if (prevBtn) prevBtn.addEventListener("click", () => render(current - 1, true));
+    if (nextBtn) nextBtn.addEventListener("click", () => render(current + 1, true));
+    if (sideLeftBtn) sideLeftBtn.addEventListener("click", () => render(current - 1, true));
+    if (sideRightBtn) sideRightBtn.addEventListener("click", () => render(current + 1, true));
+    thumbs.forEach((btn, idx) => btn.addEventListener("click", () => render(idx, true)));
 
-    if (prevBtn) prevBtn.addEventListener("click", () => renderSlide(activeIndex - 1));
-    if (nextBtn) nextBtn.addEventListener("click", () => renderSlide(activeIndex + 1));
-
-    const prevPeekLink = document.querySelector("[data-home-cat-peek-prev]");
-    const nextPeekLink = document.querySelector("[data-home-cat-peek-next]");
-    if (prevPeekLink) prevPeekLink.addEventListener("click", () => renderSlide(activeIndex - 1));
-    if (nextPeekLink) nextPeekLink.addEventListener("click", () => renderSlide(activeIndex + 1));
-  }
-
-  function initCapabilitiesShowcase() {
-    const tabList = document.querySelector("[data-home-cap-tabs]");
-    if (!tabList) return;
-
-    const tabs = Array.from(tabList.querySelectorAll("[data-home-cap-tab]"));
-    const captionEl = document.querySelector("[data-home-cap-caption]");
-    const imgEl = document.querySelector("[data-home-cap-img]");
-    const badgeEl = document.querySelector("[data-home-cap-badge]");
-    const titleEl = document.querySelector("[data-home-cap-title]");
-    const pressEl = document.querySelector("[data-home-cap-press]");
-    const resinsEl = document.querySelector("[data-home-cap-resins]");
-    const tolEl = document.querySelector("[data-home-cap-tol]");
-    const moqEl = document.querySelector("[data-home-cap-moq]");
-    const ctaEl = document.querySelector("[data-home-cap-cta]");
-    const ctaTextEl = document.querySelector("[data-home-cap-cta-text]");
-
-    if (tabs.length === 0 || !imgEl) return;
-
-    const activate = (tab, shouldFocus) => {
-      const key = tab.getAttribute("data-home-cap-tab");
-      const spec = CAPABILITY_SPECS[key];
-      if (!spec) return;
-
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.setAttribute("aria-selected", String(active));
-        t.setAttribute("tabindex", active ? "0" : "-1");
-      });
-
-      if (captionEl) captionEl.textContent = spec.caption;
-      imgEl.src = spec.img;
-      imgEl.alt = spec.alt;
-      triggerSwap(imgEl);
-
-      if (badgeEl) badgeEl.textContent = spec.badge;
-      if (titleEl) titleEl.textContent = spec.title;
-      if (pressEl) pressEl.textContent = spec.press;
-      if (resinsEl) resinsEl.textContent = spec.resins;
-      if (tolEl) tolEl.textContent = spec.tolerance;
-      if (moqEl) moqEl.textContent = spec.moq;
-      if (ctaEl) ctaEl.setAttribute("href", spec.ctaHref);
-      if (ctaTextEl) ctaTextEl.textContent = spec.ctaLabel;
-
-      if (shouldFocus) tab.focus();
-    };
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => activate(tab, false));
-      tab.addEventListener("keydown", (event) => {
-        let nextIndex = null;
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-        else if (event.key === "Home") nextIndex = 0;
-        else if (event.key === "End") nextIndex = tabs.length - 1;
-
-        if (nextIndex !== null) {
-          event.preventDefault();
-          activate(tabs[nextIndex], true);
-        }
-      });
-    });
+    render(0, false);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initCategoryCarousel();
-    initCapabilitiesShowcase();
+    initTabs();
+    initCategoryOrbit();
   });
 })();

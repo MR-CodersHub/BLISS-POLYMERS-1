@@ -1,8 +1,8 @@
 /* ==========================================================================
    PRODUCTS CATALOGUE — PAGE-SPECIFIC SCRIPT (products.js)
    ==========================================================================
-   Category pill filtering, keyword search, animated re-entry, URL ?category=
-   sync, and live visible product count.
+   Category pill filtering, keyword search, smooth card re-entry animation,
+   URL ?category= synchronization, and live visible product count.
    ========================================================================== */
 
 (function () {
@@ -51,7 +51,7 @@
         }
         window.history.replaceState({}, "", url.toString());
       } catch {
-        // Ignore history restrictions on file:// or locked origins
+        // Ignore history restrictions on restricted origins
       }
     };
 
@@ -68,7 +68,11 @@
 
       cards.forEach((card) => {
         const cardCat = (card.getAttribute("data-category") || "").toLowerCase();
-        const haystack = (card.getAttribute("data-search-text") || card.textContent || "").toLowerCase();
+        const haystack = (
+          card.getAttribute("data-search-text") ||
+          card.textContent ||
+          ""
+        ).toLowerCase();
         const matchesCat = activeCategory === "all" || cardCat === activeCategory;
         const matchesQuery = !query || haystack.includes(query);
         const show = matchesCat && matchesQuery;
