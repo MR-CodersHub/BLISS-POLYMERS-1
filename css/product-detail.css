@@ -1,8 +1,26 @@
 /* ==========================================================================
-   PRODUCT DETAIL PAGE — PAGE-SPECIFIC STYLES (pd- prefix ONLY)
-   ==========================================================================
-   Follows Bliss Polymers Master Design System tokens strictly.
+   PRODUCT DETAIL PAGE — SPOTLIGHT SHOWCASE DESIGN (pd- prefix ONLY)
    ========================================================================== */
+
+@keyframes pdSwap {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pdFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
 
 .pd-top-bar {
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
@@ -30,7 +48,6 @@
   color: var(--bp-text);
 }
 
-/* Main Product Showcase Grid */
 .pd-hero-section {
   padding-top: var(--bp-space-3);
   padding-bottom: clamp(3rem, 6vw, 5rem);
@@ -43,7 +60,13 @@
   align-items: start;
 }
 
-/* Gallery */
+.pd-hero-grid > *,
+.pd-specs-grid > *,
+.pd-related-card {
+  min-width: 0;
+}
+
+/* Gallery Stage with Soft Spotlight Pedestal */
 .pd-gallery {
   display: flex;
   flex-direction: column;
@@ -56,16 +79,38 @@
   position: relative;
   border-radius: var(--bp-radius-xl);
   overflow: hidden;
-  background-color: var(--bp-ref-grey);
+  background: radial-gradient(circle at 50% 48%, var(--bp-white) 0%, #ECECE6 70%, rgba(208, 211, 195, 0.48) 100%);
   border: 1px solid var(--bp-border-subtle);
   aspect-ratio: 4 / 3;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .pd-main-frame img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 32px rgba(23, 23, 23, 0.2));
+  animation: pdFloat 5.6s ease-in-out infinite;
+}
+
+.pd-main-frame.is-photo {
+  padding: 0;
+  background: var(--bp-ref-grey);
+}
+
+.pd-main-frame.is-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity var(--bp-duration-fast) var(--bp-ease);
+  filter: none;
+  animation: none;
+}
+
+.pd-main-frame img.is-swapping {
+  animation: pdSwap 0.36s var(--bp-ease) both;
 }
 
 .pd-caption-bar {
@@ -90,23 +135,33 @@
 .pd-thumb {
   border-radius: var(--bp-radius-md);
   overflow: hidden;
-  border: 2px solid transparent;
-  background-color: var(--bp-ref-grey);
+  border: 2px solid var(--bp-border-subtle);
+  background-color: var(--bp-white);
   aspect-ratio: 4 / 3;
-  padding: 0;
-  transition:
-    border-color var(--bp-duration-fast) var(--bp-ease),
-    transform var(--bp-duration-fast) var(--bp-ease);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--bp-duration-fast) var(--bp-ease), transform var(--bp-duration-fast) var(--bp-ease);
 }
 
 .pd-thumb img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+}
+
+.pd-thumb.is-photo-thumb {
+  padding: 0;
+}
+
+.pd-thumb.is-photo-thumb img {
   object-fit: cover;
 }
 
 .pd-thumb:hover {
   border-color: var(--bp-text-secondary);
+  transform: translateY(-2px);
 }
 
 .pd-thumb[aria-pressed="true"] {
@@ -149,10 +204,7 @@
   font-size: var(--bp-text-sm);
   font-weight: var(--bp-weight-medium);
   color: var(--bp-text-secondary);
-  transition:
-    background-color var(--bp-duration-fast) var(--bp-ease),
-    color var(--bp-duration-fast) var(--bp-ease),
-    border-color var(--bp-duration-fast) var(--bp-ease);
+  transition: background-color var(--bp-duration-fast) var(--bp-ease), color var(--bp-duration-fast) var(--bp-ease), border-color var(--bp-duration-fast) var(--bp-ease);
 }
 
 .pd-variant-btn:hover {
@@ -194,7 +246,6 @@
   color: var(--bp-text);
 }
 
-/* Color Variations */
 .pd-color-chips {
   display: flex;
   flex-wrap: wrap;
@@ -205,7 +256,8 @@
 .pd-moq-card {
   padding: clamp(1.25rem, 2.5vw, 1.65rem);
   border-radius: var(--bp-radius-lg);
-  background-color: var(--bp-sage);
+  background: linear-gradient(125deg, var(--bp-sage) 0%, #E3E6DC 100%);
+  border: 1px solid var(--bp-border-subtle);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--bp-space-4);
@@ -272,12 +324,6 @@
 }
 
 /* Related Products */
-.pd-hero-grid > *,
-.pd-specs-grid > *,
-.pd-related-card {
-  min-width: 0;
-}
-
 .pd-related-card {
   display: flex;
   flex-direction: column;
@@ -294,8 +340,39 @@
 }
 
 .pd-related-media {
-  background-color: var(--bp-ref-grey);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--bp-radius-lg);
+  background: radial-gradient(circle at 50% 48%, var(--bp-white) 0%, #EAEAE4 72%, rgba(208, 211, 195, 0.42) 100%);
   border: 1px solid var(--bp-border-subtle);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pd-related-media img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 20px rgba(23, 23, 23, 0.16));
+  transition: transform 340ms var(--bp-ease);
+}
+
+.pd-related-media.is-photo {
+  padding: 0;
+  background-color: var(--bp-ref-grey);
+}
+
+.pd-related-media.is-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+
+.pd-related-card:hover .pd-related-media:not(.is-photo) img {
+  transform: translateY(-5px) scale(1.04);
 }
 
 .pd-related-actions {
@@ -321,9 +398,7 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   font-size: var(--bp-text-sm);
   font-weight: var(--bp-weight-medium);
-  transition:
-    background-color var(--bp-duration-fast) var(--bp-ease),
-    transform var(--bp-duration-fast) var(--bp-ease);
+  transition: background-color var(--bp-duration-fast) var(--bp-ease), transform var(--bp-duration-fast) var(--bp-ease);
 }
 
 .pd-wa-float:hover {
@@ -345,7 +420,6 @@
   flex-shrink: 0;
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
   .pd-hero-grid,
   .pd-specs-grid {
@@ -368,7 +442,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .pd-wa-label {
+  .pd-wa-label,
+  .pd-wa-dot {
     display: none;
   }
 
@@ -378,8 +453,10 @@
     padding: 0;
     justify-content: center;
   }
+}
 
-  .pd-wa-dot {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .pd-main-frame img {
+    animation: none !important;
   }
 }

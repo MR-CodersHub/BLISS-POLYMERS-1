@@ -1,32 +1,84 @@
 /* ==========================================================================
-   PRODUCTS CATALOGUE — PAGE-SPECIFIC STYLES (products- prefix ONLY)
-   ==========================================================================
-   Follows Bliss Polymers Master Design System tokens strictly.
+   PRODUCTS CATALOGUE — ELEVATED SPOTLIGHT DESIGN (products- prefix ONLY)
    ========================================================================== */
 
+@keyframes productsCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes productsFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 .products-hero {
-  padding-top: clamp(2.25rem, 5vw, 4.25rem);
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(2rem, 4.5vw, 3.75rem);
   padding-bottom: clamp(2rem, 4vw, 3rem);
+  background: radial-gradient(circle at 82% 38%, rgba(208, 211, 195, 0.45) 0%, var(--bp-bg) 60%);
 }
 
 .products-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: clamp(1.5rem, 3.5vw, 3rem);
-  align-items: end;
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
-.products-hero-note {
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  border-radius: var(--bp-radius-lg);
-  background-color: var(--bp-sage);
+.products-hero-visual {
+  position: relative;
+  border-radius: var(--bp-radius-xl);
+  background: radial-gradient(circle at 50% 48%, var(--bp-white) 0%, rgba(208, 211, 195, 0.55) 100%);
+  border: 1px solid var(--bp-border-subtle);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.products-hero-cutout {
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.products-hero-cutout img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 26px rgba(23, 23, 23, 0.2));
+  animation: productsFloat 5.6s ease-in-out infinite;
+}
+
+.products-hero-note-bar {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--bp-radius-lg);
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--bp-border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
 }
 
-/* Filter & Search Bar */
+/* Filter & Search Bar with Thumbnail Pills */
 .products-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -37,7 +89,7 @@
   border-radius: var(--bp-radius-xl);
   background-color: var(--bp-white);
   border: 1px solid var(--bp-border-subtle);
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .products-filters {
@@ -51,22 +103,38 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 7px 16px 7px 8px;
   border-radius: var(--bp-radius-pill);
   border: 1px solid var(--bp-light-grey);
   background-color: var(--bp-bg);
   font-size: var(--bp-text-sm);
   font-weight: var(--bp-weight-medium);
   color: var(--bp-text-secondary);
-  transition:
-    background-color var(--bp-duration-fast) var(--bp-ease),
-    color var(--bp-duration-fast) var(--bp-ease),
-    border-color var(--bp-duration-fast) var(--bp-ease);
+  transition: background-color var(--bp-duration-fast) var(--bp-ease), color var(--bp-duration-fast) var(--bp-ease), border-color var(--bp-duration-fast) var(--bp-ease), transform var(--bp-duration-fast) var(--bp-ease);
+}
+
+.products-filter-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-white);
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.products-filter-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .products-filter-btn:hover {
   border-color: var(--bp-text);
   color: var(--bp-text);
+  transform: translateY(-1px);
 }
 
 .products-filter-btn.is-active,
@@ -84,7 +152,6 @@
 }
 
 .products-search-wrap {
-  position: relative;
   min-width: 230px;
 }
 
@@ -103,11 +170,11 @@
   white-space: nowrap;
 }
 
-/* Catalogue Grid & Uniform Product Cards */
+/* Catalogue Grid & Elevated Spotlight Product Cards */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.15rem, 2.2vw, 1.75rem);
+  gap: clamp(1.25rem, 2.2vw, 1.85rem);
 }
 
 .products-card {
@@ -115,6 +182,11 @@
   flex-direction: column;
   height: 100%;
   min-width: 0;
+  animation: productsCardIn 0.4s var(--bp-ease) both;
+}
+
+.products-card[hidden] {
+  display: none;
 }
 
 .products-card .bp-between {
@@ -126,26 +198,47 @@
   white-space: nowrap;
 }
 
-.products-hero-grid > *,
-.products-bulk-banner > * {
-  min-width: 0;
-}
-
-.products-card[hidden] {
-  display: none;
-}
-
-.products-card-media {
-  background-color: var(--bp-ref-grey);
+/* Circular Spotlight Pedestal for Transparent PNG Cutouts */
+.products-spotlight {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--bp-radius-lg);
+  background: radial-gradient(circle at 50% 46%, var(--bp-white) 0%, #EAEAE4 72%, rgba(208, 211, 195, 0.42) 100%);
   border: 1px solid var(--bp-border-subtle);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.products-card-media img {
-  transition: transform var(--bp-duration) var(--bp-ease);
+.products-spotlight img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(23, 23, 23, 0.16));
+  transition: transform 350ms var(--bp-ease), filter 350ms var(--bp-ease);
 }
 
-.products-card:hover .products-card-media img {
-  transform: scale(1.025);
+.products-spotlight.is-photo {
+  padding: 0;
+  background-color: var(--bp-ref-grey);
+}
+
+.products-spotlight.is-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+
+.products-card:hover .products-spotlight:not(.is-photo) img {
+  transform: translateY(-6px) scale(1.045);
+  filter: drop-shadow(0 24px 30px rgba(23, 23, 23, 0.22));
+}
+
+.products-card:hover .products-spotlight.is-photo img {
+  transform: scale(1.035);
 }
 
 .products-card-header {
@@ -205,15 +298,29 @@
   display: none;
 }
 
-/* Bulk Customisation Callout Strip */
+/* Bulk Customisation Banner */
 .products-bulk-banner {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   gap: clamp(1.5rem, 3.5vw, 3rem);
   align-items: center;
   padding: clamp(1.75rem, 3.5vw, 2.75rem);
   border-radius: var(--bp-radius-xl);
-  background-color: var(--bp-sage);
+  background: linear-gradient(125deg, var(--bp-sage) 0%, var(--bp-white) 100%);
+  border: 1px solid var(--bp-border-subtle);
+}
+
+.products-bulk-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.products-bulk-visual img {
+  max-height: 210px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(23, 23, 23, 0.16));
 }
 
 /* Floating WhatsApp Button */
@@ -232,9 +339,7 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   font-size: var(--bp-text-sm);
   font-weight: var(--bp-weight-medium);
-  transition:
-    background-color var(--bp-duration-fast) var(--bp-ease),
-    transform var(--bp-duration-fast) var(--bp-ease);
+  transition: background-color var(--bp-duration-fast) var(--bp-ease), transform var(--bp-duration-fast) var(--bp-ease);
 }
 
 .products-wa-float:hover {
@@ -256,7 +361,11 @@
   flex-shrink: 0;
 }
 
-/* Responsive */
+.products-hero-grid > *,
+.products-bulk-banner > * {
+  min-width: 0;
+}
+
 @media (max-width: 1080px) {
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -274,16 +383,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .products-search-wrap {
+  .products-search-wrap,
+  .products-controls-right {
     width: 100%;
     min-width: 0;
   }
 
-  .products-controls-right {
-    width: 100%;
-  }
-
-  .products-wa-label {
+  .products-wa-label,
+  .products-wa-dot {
     display: none;
   }
 
@@ -293,8 +400,11 @@
     padding: 0;
     justify-content: center;
   }
+}
 
-  .products-wa-dot {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .products-card,
+  .products-hero-cutout img {
+    animation: none !important;
   }
 }

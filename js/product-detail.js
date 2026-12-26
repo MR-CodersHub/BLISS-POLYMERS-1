@@ -1,7 +1,7 @@
 /* ==========================================================================
    PRODUCT DETAIL PAGE — PAGE-SPECIFIC SCRIPT (product-detail.js)
    ==========================================================================
-   Reads ?id= (or ?product=) from URL, populates product gallery, interactive
+   Reads ?id= (or ?product=) from URL, populates spotlight gallery, interactive
    sizes/variants, specs table, related products, and pre-filled Bulk Quote links.
    Requires js/products-data.js to be loaded first.
    ========================================================================== */
@@ -31,10 +31,8 @@
     const product = catalog.getProductById(requestedId);
     let selectedVariant = product.variants[0];
 
-    // Update Page Title
     document.title = `${product.name} — Bliss Polymers`;
 
-    // Breadcrumb
     const bcCategory = document.querySelector("[data-pd-bc-category]");
     const bcProduct = document.querySelector("[data-pd-bc-product]");
     if (bcCategory) {
@@ -45,7 +43,6 @@
       bcProduct.textContent = product.name;
     }
 
-    // Core Header Info
     const setText = (selector, value) => {
       const el = document.querySelector(selector);
       if (el) el.textContent = value;
@@ -60,19 +57,29 @@
     setText("[data-pd-lead-time]", product.leadTime);
     setText("[data-pd-packaging]", product.packaging);
 
-    // Gallery Rendering
+    // Gallery Rendering with cutout vs full-bleed photo frame detection
+    const mainFrame = document.querySelector("[data-pd-main-frame]");
     const mainImg = document.querySelector("[data-pd-main-img]");
     const captionEl = document.querySelector("[data-pd-caption]");
     const counterEl = document.querySelector("[data-pd-gallery-count]");
     const thumbsContainer = document.querySelector("[data-pd-thumbs]");
 
-    const setActiveMedia = (index) => {
+    const setActiveMedia = (index, animate) => {
       const item = product.gallery[index] || product.gallery[0];
       if (!item) return;
+
+      if (mainFrame) {
+        mainFrame.classList.toggle("is-photo", item.isCutout === false);
+      }
 
       if (mainImg) {
         mainImg.src = item.src;
         mainImg.alt = item.alt;
+        if (animate) {
+          mainImg.classList.remove("is-swapping");
+          void mainImg.offsetWidth;
+          mainImg.classList.add("is-swapping");
+        }
       }
       if (captionEl) {
         captionEl.textContent = item.caption;
@@ -94,7 +101,7 @@
       product.gallery.forEach((item, index) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "pd-thumb";
+        btn.className = "pd-thumb" + (item.isCutout === false ? " is-photo-thumb" : "");
         btn.setAttribute("aria-label", `View gallery image ${index + 1}: ${item.caption}`);
         btn.setAttribute("aria-pressed", String(index === 0));
 
@@ -104,11 +111,11 @@
         img.loading = "lazy";
         btn.appendChild(img);
 
-        btn.addEventListener("click", () => setActiveMedia(index));
+        btn.addEventListener("click", () => setActiveMedia(index, true));
         thumbsContainer.appendChild(btn);
       });
     }
-    setActiveMedia(0);
+    setActiveMedia(0, false);
 
     // Quote Links Sync
     const quoteLinks = Array.from(document.querySelectorAll("[data-pd-quote-link]"));
@@ -234,7 +241,7 @@
         topMeta.appendChild(skuTag);
 
         const media = document.createElement("div");
-        media.className = "bp-media bp-media-4x3 pd-related-media";
+        media.className = "pd-related-media" + (item.isCutout === false ? " is-photo" : "");
         const img = document.createElement("img");
         img.src = item.primaryImage;
         img.alt = item.primaryAlt;

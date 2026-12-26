@@ -1,7 +1,8 @@
 /* ==========================================================================
    PRODUCTS CATALOGUE — PAGE-SPECIFIC SCRIPT (products.js)
    ==========================================================================
-   Category pill filtering, keyword search, URL ?category= sync, and live counts.
+   Category pill filtering, keyword search, animated re-entry, URL ?category=
+   sync, and live visible product count.
    ========================================================================== */
 
 (function () {
@@ -54,7 +55,7 @@
       }
     };
 
-    const applyFilters = () => {
+    const applyFilters = (animate) => {
       const query = searchTerm.trim().toLowerCase();
       let visibleCount = 0;
 
@@ -73,7 +74,14 @@
         const show = matchesCat && matchesQuery;
 
         card.hidden = !show;
-        if (show) visibleCount += 1;
+        if (show) {
+          visibleCount += 1;
+          if (animate) {
+            card.style.animation = "none";
+            void card.offsetWidth;
+            card.style.animation = "";
+          }
+        }
       });
 
       if (countEl) {
@@ -86,13 +94,13 @@
     };
 
     readInitialCategory();
-    applyFilters();
+    applyFilters(false);
 
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextCat = btn.getAttribute("data-category-filter") || "all";
         activeCategory = nextCat;
-        applyFilters();
+        applyFilters(true);
         syncUrl();
       });
     });
@@ -100,7 +108,7 @@
     if (searchInput) {
       searchInput.addEventListener("input", () => {
         searchTerm = searchInput.value;
-        applyFilters();
+        applyFilters(false);
       });
     }
 
@@ -109,7 +117,7 @@
         activeCategory = "all";
         searchTerm = "";
         if (searchInput) searchInput.value = "";
-        applyFilters();
+        applyFilters(true);
         syncUrl();
       });
     });
