@@ -1,0 +1,108 @@
+<svg viewBox="0 0 960 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polymer quality assurance bench with caliper inspection and resin samples">
+  <!-- Studio Bench Backdrop -->
+  <rect width="960" height="390" fill="#E6E6E1"/>
+  <rect y="390" width="960" height="210" fill="#D2D2CC"/>
+  <line x1="0" y1="390" x2="960" y2="390" stroke="#B7B7B0" stroke-width="1.5"/>
+
+  <!-- Precision Inspection Grid Background -->
+  <g stroke="#D4D4CE" stroke-width="1">
+    <line x1="0" y1="90" x2="960" y2="90"/>
+    <line x1="0" y1="180" x2="960" y2="180"/>
+    <line x1="0" y1="270" x2="960" y2="270"/>
+    <line x1="160" y1="0" x2="160" y2="390"/>
+    <line x1="320" y1="0" x2="320" y2="390"/>
+    <line x1="480" y1="0" x2="480" y2="390"/>
+    <line x1="640" y1="0" x2="640" y2="390"/>
+    <line x1="800" y1="0" x2="800" y2="390"/>
+  </g>
+
+  <!-- Granite Inspection Slab -->
+  <polygon points="105,405 855,405 895,525 65,525" fill="#F5F5F2" stroke="#171717" stroke-width="1.5"/>
+  <rect x="65" y="525" width="830" height="22" fill="#303030"/>
+
+  <!-- Specimen 1: Moulded HDPE Test Wall Block Under Digital Caliper -->
+  <g transform="translate(260, 175)">
+    <ellipse cx="145" cy="260" rx="140" ry="18" fill="#171717" opacity="0.16"/>
+    <!-- Moulded Corner Cross-Section -->
+    <polygon points="50,150 220,150 250,248 25,248" fill="#303030"/>
+    <polygon points="50,150 220,150 220,174 50,174" fill="#4A4A4A"/>
+    <rect x="52" y="174" width="166" height="74" fill="#1F1F1F"/>
+    <!-- Ribbed Reinforcement Geometry -->
+    <rect x="76" y="178" width="14" height="62" rx="3" fill="#777777"/>
+    <rect x="116" y="178" width="14" height="62" rx="3" fill="#777777"/>
+    <rect x="156" y="178" width="14" height="62" rx="3" fill="#777777"/>
+    <rect x="192" y="178" width="14" height="62" rx="3" fill="#777777"/>
+
+    <!-- Precision Vernier Caliper Measuring Wall Thickness -->
+    <g transform="translate(-28, -24)">
+      <!-- Main Caliper Beam -->
+      <rect x="20" y="72" width="330" height="22" rx="3" fill="#F5F5F2" stroke="#171717" stroke-width="2"/>
+      <!-- Scale Ticks -->
+      <g stroke="#777777" stroke-width="1.2">
+        <line x1="160" y1="74" x2="160" y2="84"/>
+        <line x1="176" y1="74" x2="176" y2="82"/>
+        <line x1="192" y1="74" x2="192" y2="86"/>
+        <line x1="208" y1="74" x2="208" y2="82"/>
+        <line x1="224" y1="74" x2="224" y2="84"/>
+        <line x1="240" y1="74" x2="240" y2="82"/>
+        <line x1="256" y1="74" x2="256" y2="86"/>
+        <line x1="272" y1="74" x2="272" y2="82"/>
+        <line x1="288" y1="74" x2="288" y2="84"/>
+        <line x1="304" y1="74" x2="304" y2="82"/>
+        <line x1="320" y1="74" x2="320" y2="86"/>
+      </g>
+      <!-- Fixed Left Jaw -->
+      <polygon points="20,72 46,72 46,162 28,176 20,162" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+      <polygon points="20,72 34,72 34,36 20,52" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+      <!-- Sliding Digital Readout Carriage -->
+      <rect x="70" y="54" width="110" height="58" rx="6" fill="#171717"/>
+      <rect x="80" y="64" width="90" height="32" rx="4" fill="#D0D3C3"/>
+      <path d="M92 80 H112 M118 80 H136 M142 80 H158" stroke="#171717" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Moving Jaw -->
+      <polygon points="74,112 96,112 96,162 82,176 74,162" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Specimen 2: Virgin & Reprocessed Polymer Resin Dishes -->
+  <g transform="translate(610, 326)">
+    <!-- Dish 1: Virgin Natural Pellets -->
+    <ellipse cx="64" cy="126" rx="56" ry="18" fill="#171717" opacity="0.14"/>
+    <ellipse cx="64" cy="116" rx="52" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="1.8"/>
+    <ellipse cx="64" cy="112" rx="44" ry="12" fill="#E6E6E0"/>
+    <g fill="#FFFFFF" stroke="#777777" stroke-width="0.8">
+      <circle cx="48" cy="110" r="4"/>
+      <circle cx="58" cy="108" r="4"/>
+      <circle cx="68" cy="111" r="4"/>
+      <circle cx="78" cy="109" r="4"/>
+      <circle cx="54" cy="115" r="4"/>
+      <circle cx="65" cy="116" r="4"/>
+      <circle cx="75" cy="114" r="4"/>
+    </g>
+
+    <!-- Dish 2: Sage Masterbatch Pellets -->
+    <ellipse cx="186" cy="126" rx="56" ry="18" fill="#171717" opacity="0.14"/>
+    <ellipse cx="186" cy="116" rx="52" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="1.8"/>
+    <ellipse cx="186" cy="112" rx="44" ry="12" fill="#D0D3C3"/>
+    <g fill="#B6BA9F" stroke="#303030" stroke-width="0.8">
+      <circle cx="170" cy="110" r="4"/>
+      <circle cx="180" cy="108" r="4"/>
+      <circle cx="190" cy="111" r="4"/>
+      <circle cx="200" cy="109" r="4"/>
+      <circle cx="176" cy="115" r="4"/>
+      <circle cx="187" cy="116" r="4"/>
+      <circle cx="197" cy="114" r="4"/>
+    </g>
+  </g>
+
+  <!-- Inspection Sample Sheet / Checklist Card on Left -->
+  <g transform="translate(116, 336)">
+    <polygon points="10,16 146,16 158,136 0,136" fill="#FFFFFF" stroke="#777777" stroke-width="1.5"/>
+    <rect x="24" y="34" width="66" height="8" rx="4" fill="#171717"/>
+    <rect x="24" y="54" width="102" height="5" rx="2.5" fill="#D0D3C3"/>
+    <rect x="24" y="68" width="90" height="5" rx="2.5" fill="#CFCFCF"/>
+    <rect x="24" y="82" width="96" height="5" rx="2.5" fill="#CFCFCF"/>
+    <rect x="24" y="96" width="76" height="5" rx="2.5" fill="#CFCFCF"/>
+    <circle cx="122" cy="114" r="10" fill="#D0D3C3" stroke="#171717" stroke-width="1.5"/>
+    <path d="M117 114 L121 118 L127 110" stroke="#171717" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

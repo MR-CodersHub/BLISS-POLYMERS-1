@@ -1,0 +1,300 @@
+/* ==========================================================================
+   PRODUCTS CATALOGUE — PAGE-SPECIFIC STYLES (products- prefix ONLY)
+   ==========================================================================
+   Follows Bliss Polymers Master Design System tokens strictly.
+   ========================================================================== */
+
+.products-hero {
+  padding-top: clamp(2.25rem, 5vw, 4.25rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.products-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: end;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.products-hero-note {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-radius: var(--bp-radius-lg);
+  background-color: var(--bp-sage);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Filter & Search Bar */
+.products-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bp-space-4);
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border-radius: var(--bp-radius-xl);
+  background-color: var(--bp-white);
+  border: 1px solid var(--bp-border-subtle);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.products-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.products-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--bp-radius-pill);
+  border: 1px solid var(--bp-light-grey);
+  background-color: var(--bp-bg);
+  font-size: var(--bp-text-sm);
+  font-weight: var(--bp-weight-medium);
+  color: var(--bp-text-secondary);
+  transition:
+    background-color var(--bp-duration-fast) var(--bp-ease),
+    color var(--bp-duration-fast) var(--bp-ease),
+    border-color var(--bp-duration-fast) var(--bp-ease);
+}
+
+.products-filter-btn:hover {
+  border-color: var(--bp-text);
+  color: var(--bp-text);
+}
+
+.products-filter-btn.is-active,
+.products-filter-btn[aria-pressed="true"] {
+  background-color: var(--bp-text);
+  border-color: var(--bp-text);
+  color: var(--bp-white);
+}
+
+.products-controls-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bp-space-3);
+}
+
+.products-search-wrap {
+  position: relative;
+  min-width: 230px;
+}
+
+.products-search-input {
+  padding-block: 10px;
+  padding-inline: 16px;
+  border-radius: var(--bp-radius-pill);
+}
+
+.products-count {
+  font-size: var(--bp-text-xs);
+  font-weight: var(--bp-weight-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bp-text-secondary);
+  white-space: nowrap;
+}
+
+/* Catalogue Grid & Uniform Product Cards */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2.2vw, 1.75rem);
+}
+
+.products-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.products-card .bp-between {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.products-card .bp-index {
+  white-space: nowrap;
+}
+
+.products-hero-grid > *,
+.products-bulk-banner > * {
+  min-width: 0;
+}
+
+.products-card[hidden] {
+  display: none;
+}
+
+.products-card-media {
+  background-color: var(--bp-ref-grey);
+  border: 1px solid var(--bp-border-subtle);
+}
+
+.products-card-media img {
+  transition: transform var(--bp-duration) var(--bp-ease);
+}
+
+.products-card:hover .products-card-media img {
+  transform: scale(1.025);
+}
+
+.products-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.products-card-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-block: var(--bp-space-3);
+  border-top: 1px solid var(--bp-border-subtle);
+  border-bottom: 1px solid var(--bp-border-subtle);
+  font-size: var(--bp-text-xs);
+}
+
+.products-spec-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.products-spec-key {
+  color: var(--bp-text-secondary);
+}
+
+.products-spec-val {
+  font-weight: var(--bp-weight-medium);
+  color: var(--bp-text);
+  text-align: right;
+}
+
+.products-card-actions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Empty State */
+.products-empty {
+  padding: clamp(2.5rem, 5vw, 4rem);
+  border-radius: var(--bp-radius-xl);
+  border: 1px dashed var(--bp-light-grey);
+  background-color: var(--bp-white);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bp-space-4);
+}
+
+.products-empty[hidden] {
+  display: none;
+}
+
+/* Bulk Customisation Callout Strip */
+.products-bulk-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: var(--bp-radius-xl);
+  background-color: var(--bp-sage);
+}
+
+/* Floating WhatsApp Button */
+.products-wa-float {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 28px);
+  bottom: clamp(16px, 2.4vw, 28px);
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-text);
+  color: var(--bp-white);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: var(--bp-text-sm);
+  font-weight: var(--bp-weight-medium);
+  transition:
+    background-color var(--bp-duration-fast) var(--bp-ease),
+    transform var(--bp-duration-fast) var(--bp-ease);
+}
+
+.products-wa-float:hover {
+  background-color: var(--bp-dark-grey);
+  transform: translateY(-2px);
+}
+
+.products-wa-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-sage);
+  flex-shrink: 0;
+}
+
+.products-wa-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .products-hero-grid,
+  .products-bulk-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .products-grid,
+  .products-card-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .products-search-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .products-controls-right {
+    width: 100%;
+  }
+
+  .products-wa-label {
+    display: none;
+  }
+
+  .products-wa-float {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .products-wa-dot {
+    display: none;
+  }
+}

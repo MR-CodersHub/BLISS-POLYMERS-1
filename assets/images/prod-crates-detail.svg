@@ -1,0 +1,50 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Closed-wall solid industrial crate with snap-on sage lid">
+  <!-- Studio Backdrop (#CCCCCC) -->
+  <rect width="800" height="600" fill="#CCCCCC"/>
+  <rect y="446" width="800" height="154" fill="#C2C2C2"/>
+  <line x1="0" y1="446" x2="800" y2="446" stroke="#B6B6B6" stroke-width="1"/>
+
+  <!-- Grounding Shadow -->
+  <polygon points="145,442 440,545 675,445 385,348" fill="#171717" opacity="0.18"/>
+
+  <!-- Solid-Wall Charcoal Crate Base -->
+  <g transform="translate(0, 10)">
+    <!-- Front Left Wall -->
+    <polygon points="165,244 435,346 435,486 165,384" fill="#303030" stroke="#171717" stroke-width="1.6"/>
+    <!-- Front Right Wall -->
+    <polygon points="435,346 645,264 645,404 435,486" fill="#212121" stroke="#171717" stroke-width="1.6"/>
+    <!-- Top Rim -->
+    <polygon points="165,244 375,162 645,264 435,346" fill="#464646" stroke="#171717" stroke-width="1.6"/>
+    <!-- Recessed Interior -->
+    <polygon points="196,244 375,174 614,264 435,334" fill="#171717"/>
+    <!-- Solid Wall Vertical Strength Ribs -->
+    <g stroke="#1D1D1D" stroke-width="2">
+      <line x1="232" y1="276" x2="232" y2="404"/>
+      <line x1="300" y1="302" x2="300" y2="430"/>
+      <line x1="368" y1="328" x2="368" y2="456"/>
+    </g>
+    <!-- Front Barcode / Label Pocket -->
+    <polygon points="246,320 356,362 356,412 246,370" fill="#F5F5F2" stroke="#171717" stroke-width="1.4"/>
+    <line x1="262" y1="342" x2="336" y2="370" stroke="#303030" stroke-width="3"/>
+    <line x1="262" y1="355" x2="314" y2="375" stroke="#777777" stroke-width="2"/>
+    <!-- Ergonomic Molded Handle Pocket (Right Side) -->
+    <polygon points="508,334 574,308 574,328 508,354" fill="#141414" stroke="#484848" stroke-width="1.2"/>
+  </g>
+
+  <!-- Floating / Snap-Fit Matte Sage Lid -->
+  <g transform="translate(0, -48)">
+    <!-- Soft Shadow Under Hovering Lid -->
+    <polygon points="180,256 435,352 630,276 375,180" fill="#171717" opacity="0.22"/>
+    <!-- Lid Top Surface -->
+    <polygon points="160,208 375,124 650,228 435,312" fill="#D0D3C3" stroke="#303030" stroke-width="1.6"/>
+    <!-- Lid Recessed Stacking Border -->
+    <polygon points="205,208 375,142 605,228 435,294" fill="#DDE0D1" stroke="#A8AC99" stroke-width="1.2"/>
+    <!-- Lid Front Left Skirt -->
+    <polygon points="160,208 435,312 435,332 160,228" fill="#BDC1AE" stroke="#303030" stroke-width="1.6"/>
+    <!-- Lid Front Right Skirt -->
+    <polygon points="435,312 650,228 650,248 435,332" fill="#A5A996" stroke="#303030" stroke-width="1.6"/>
+    <!-- Snap Latch Clips -->
+    <polygon points="274,251 314,266 314,282 274,267" fill="#303030"/>
+    <polygon points="528,275 568,259 568,275 528,291" fill="#171717"/>
+  </g>
+</svg>

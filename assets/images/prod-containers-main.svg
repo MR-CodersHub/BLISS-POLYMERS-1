@@ -1,0 +1,74 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modular airtight food-grade polypropylene storage containers trio">
+  <!-- Studio Backdrop (#CCCCCC) -->
+  <rect width="800" height="600" fill="#CCCCCC"/>
+  <rect y="438" width="800" height="162" fill="#C2C2C2"/>
+  <line x1="0" y1="438" x2="800" y2="438" stroke="#B6B6B6" stroke-width="1"/>
+
+  <!-- Grounding Shadows -->
+  <ellipse cx="265" cy="456" rx="115" ry="20" fill="#171717" opacity="0.14"/>
+  <ellipse cx="445" cy="468" rx="125" ry="22" fill="#171717" opacity="0.16"/>
+  <ellipse cx="595" cy="452" rx="95" ry="18" fill="#171717" opacity="0.14"/>
+
+  <!-- Back-Left Tall Food-Grade Container: Warm Off-White (#F5F5F2) -->
+  <defs>
+    <clipPath id="tallClip">
+      <rect x="0" y="34" width="180" height="278" rx="22"/>
+    </clipPath>
+    <clipPath id="wideClip">
+      <rect x="0" y="26" width="276" height="152" rx="20"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(175, 132)">
+    <!-- Container Body Left & Right Panels -->
+    <rect x="0" y="34" width="180" height="278" rx="22" fill="#F5F5F2"/>
+    <!-- Subtle Side Highlight & Shadow Clipped Cleanly -->
+    <g clip-path="url(#tallClip)">
+      <rect x="122" y="34" width="60" height="278" fill="#E3E3DC"/>
+      <rect x="18" y="64" width="14" height="220" rx="7" fill="#FFFFFF" opacity="0.8"/>
+    </g>
+    <rect x="0" y="34" width="180" height="278" rx="22" fill="none" stroke="#303030" stroke-width="1.6"/>
+    <!-- Charcoal Airtight Snap Lid -->
+    <rect x="-8" y="14" width="196" height="32" rx="12" fill="#303030" stroke="#171717" stroke-width="1.6"/>
+    <rect x="18" y="6" width="144" height="12" rx="6" fill="#484848"/>
+    <!-- Snap Latch Ears -->
+    <rect x="-12" y="28" width="16" height="24" rx="4" fill="#171717"/>
+    <rect x="176" y="28" width="16" height="24" rx="4" fill="#171717"/>
+  </g>
+
+  <!-- Right Medium Cylindrical Bulk Jar: Matte Sage (#D0D3C3) -->
+  <g transform="translate(505, 198)">
+    <ellipse cx="90" cy="244" rx="74" ry="18" fill="#B5B9A6" stroke="#303030" stroke-width="1.5"/>
+    <rect x="16" y="28" width="148" height="216" rx="10" fill="#D0D3C3" stroke="#303030" stroke-width="1.5"/>
+    <rect x="112" y="28" width="52" height="216" fill="#BDC1AD"/>
+    <rect x="30" y="54" width="14" height="162" rx="7" fill="#E4E6DC" opacity="0.75"/>
+    <!-- Screw-Fit Charcoal Lid -->
+    <ellipse cx="90" cy="24" rx="78" ry="18" fill="#303030" stroke="#171717" stroke-width="1.6"/>
+    <rect x="12" y="8" width="156" height="18" fill="#303030"/>
+    <ellipse cx="90" cy="8" rx="78" ry="16" fill="#4A4A4A" stroke="#171717" stroke-width="1.6"/>
+    <ellipse cx="90" cy="8" rx="58" ry="10" fill="#383838"/>
+  </g>
+
+  <!-- Center Foreground Wide Modular Container: Off-White Body + Sage Gasket + Charcoal Lid -->
+  <g transform="translate(308, 290)">
+    <rect x="0" y="26" width="276" height="152" rx="20" fill="#FFFFFF"/>
+    <g clip-path="url(#wideClip)">
+      <rect x="184" y="26" width="96" height="152" fill="#EBEBE6"/>
+    </g>
+    <rect x="0" y="26" width="276" height="152" rx="20" fill="none" stroke="#303030" stroke-width="1.6"/>
+    <!-- Subtle Volume Graduation Marks -->
+    <g stroke="#777777" stroke-width="1.4" stroke-linecap="round">
+      <line x1="28" y1="68" x2="46" y2="68"/>
+      <line x1="28" y1="92" x2="40" y2="92"/>
+      <line x1="28" y1="116" x2="46" y2="116"/>
+      <line x1="28" y1="140" x2="40" y2="140"/>
+    </g>
+    <!-- Sage Silicone Sealing Ring -->
+    <rect x="-4" y="24" width="284" height="10" rx="5" fill="#D0D3C3" stroke="#303030" stroke-width="1"/>
+    <!-- Charcoal Precision Snap Lid -->
+    <rect x="-10" y="2" width="296" height="26" rx="10" fill="#303030" stroke="#171717" stroke-width="1.6"/>
+    <rect x="24" y="-4" width="228" height="10" rx="5" fill="#4A4A4A"/>
+    <!-- Side Lock Tabs -->
+    <rect x="-14" y="12" width="16" height="26" rx="4" fill="#171717"/>
+    <rect x="274" y="12" width="16" height="26" rx="4" fill="#171717"/>
+  </g>
+</svg>

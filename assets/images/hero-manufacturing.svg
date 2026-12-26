@@ -1,0 +1,155 @@
+<svg viewBox="0 0 960 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Automated plastic injection moulding production bay">
+  <defs>
+    <linearGradient id="bayWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAEAE5"/>
+      <stop offset="100%" stop-color="#DCDCD6"/>
+    </linearGradient>
+    <linearGradient id="bayFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CFCFC9"/>
+      <stop offset="100%" stop-color="#C4C4BE"/>
+    </linearGradient>
+    <linearGradient id="lightShaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Architectural Factory Shell -->
+  <rect width="960" height="430" fill="url(#bayWall)"/>
+  <rect y="430" width="960" height="170" fill="url(#bayFloor)"/>
+  <line x1="0" y1="430" x2="960" y2="430" stroke="#B5B5AE" stroke-width="1.5"/>
+
+  <!-- Subtle Perspective Floor Grid -->
+  <g stroke="#B8B8B1" stroke-width="1" opacity="0.55">
+    <line x1="160" y1="430" x2="20" y2="600"/>
+    <line x1="360" y1="430" x2="290" y2="600"/>
+    <line x1="560" y1="430" x2="620" y2="600"/>
+    <line x1="780" y1="430" x2="940" y2="600"/>
+    <line x1="0" y1="490" x2="960" y2="490"/>
+    <line x1="0" y1="548" x2="960" y2="548"/>
+  </g>
+
+  <!-- Overhead Structural Gantry & Clerestory Light Panels -->
+  <rect x="0" y="0" width="960" height="36" fill="#D2D2CC"/>
+  <rect x="85" y="18" width="190" height="12" rx="6" fill="#F5F5F2"/>
+  <rect x="385" y="18" width="190" height="12" rx="6" fill="#F5F5F2"/>
+  <rect x="685" y="18" width="190" height="12" rx="6" fill="#F5F5F2"/>
+  <polygon points="85,30 275,30 330,430 30,430" fill="url(#lightShaft)"/>
+  <polygon points="385,30 575,30 635,430 325,430" fill="url(#lightShaft)"/>
+  <polygon points="685,30 875,30 935,430 625,430" fill="url(#lightShaft)"/>
+
+  <!-- Background Structural Columns & Resin Silo Pipes -->
+  <rect x="60" y="36" width="26" height="394" fill="#CACAC4"/>
+  <rect x="874" y="36" width="26" height="394" fill="#CACAC4"/>
+  <path d="M120 70 V430 M136 70 V430" stroke="#B7B7B0" stroke-width="3"/>
+  <rect x="108" y="105" width="42" height="14" rx="4" fill="#777777"/>
+  <rect x="108" y="260" width="42" height="14" rx="4" fill="#777777"/>
+
+  <!-- Ground Shadows -->
+  <ellipse cx="320" cy="466" rx="225" ry="22" fill="#171717" opacity="0.16"/>
+  <ellipse cx="695" cy="472" rx="175" ry="20" fill="#171717" opacity="0.16"/>
+
+  <!-- Horizontal Injection Moulding Machine -->
+  <g transform="translate(88, 128)">
+    <!-- Heavy Machine Base Bed -->
+    <rect x="12" y="246" width="446" height="84" rx="10" fill="#303030"/>
+    <rect x="26" y="262" width="128" height="52" rx="6" fill="#232323"/>
+    <rect x="168" y="262" width="142" height="52" rx="6" fill="#232323"/>
+    <rect x="324" y="262" width="118" height="52" rx="6" fill="#D0D3C3"/>
+    <circle cx="348" cy="288" r="6" fill="#171717"/>
+    <rect x="366" y="282" width="56" height="12" rx="6" fill="#777777"/>
+
+    <!-- Left Injection Unit + Hopper -->
+    <rect x="22" y="146" width="148" height="100" rx="8" fill="#F5F5F2" stroke="#171717" stroke-width="2"/>
+    <rect x="38" y="164" width="96" height="22" rx="4" fill="#D0D3C3"/>
+    <!-- Resin Feed Hopper -->
+    <polygon points="62,22 132,22 114,108 80,108" fill="#E6E6E0" stroke="#303030" stroke-width="2"/>
+    <rect x="54" y="10" width="86" height="14" rx="4" fill="#303030"/>
+    <rect x="82" y="108" width="30" height="38" fill="#777777"/>
+    <!-- Heating Barrel & Nozzle -->
+    <rect x="170" y="176" width="66" height="34" rx="4" fill="#777777"/>
+    <rect x="180" y="172" width="12" height="42" rx="2" fill="#303030"/>
+    <rect x="200" y="172" width="12" height="42" rx="2" fill="#303030"/>
+    <polygon points="236,184 258,190 258,196 236,202" fill="#171717"/>
+
+    <!-- Clamping Bay & Tie Bars -->
+    <rect x="254" y="96" width="186" height="150" rx="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+    <!-- Safety Glass Window -->
+    <rect x="272" y="114" width="150" height="104" rx="6" fill="#E2E4DC" stroke="#777777" stroke-width="1.5"/>
+    <!-- Tie Bars -->
+    <rect x="274" y="132" width="146" height="7" fill="#777777"/>
+    <rect x="274" y="194" width="146" height="7" fill="#777777"/>
+    <!-- Mould Platens Inside Clamp -->
+    <rect x="298" y="122" width="28" height="88" rx="3" fill="#303030"/>
+    <rect x="358" y="122" width="28" height="88" rx="3" fill="#303030"/>
+    <rect x="326" y="138" width="32" height="56" rx="3" fill="#D0D3C3" stroke="#171717" stroke-width="1.5"/>
+
+    <!-- HMI Control Console -->
+    <rect x="192" y="110" width="48" height="42" rx="5" fill="#171717"/>
+    <rect x="198" y="116" width="36" height="24" rx="3" fill="#D0D3C3"/>
+    <rect x="202" y="122" width="18" height="3" fill="#171717"/>
+    <rect x="202" y="128" width="26" height="3" fill="#303030"/>
+    <rect x="210" y="152" width="12" height="24" fill="#303030"/>
+
+    <!-- Overhead Robotic Pick-and-Place Arm -->
+    <rect x="330" y="28" width="160" height="14" rx="4" fill="#171717"/>
+    <rect x="350" y="42" width="22" height="62" rx="4" fill="#303030"/>
+    <rect x="454" y="42" width="24" height="82" rx="4" fill="#303030"/>
+    <circle cx="466" cy="54" r="6" fill="#D0D3C3"/>
+    <!-- Gripper Carrying Fresh Sage Crate -->
+    <path d="M446 124 H486 M450 124 V142 M482 124 V142" stroke="#171717" stroke-width="3" stroke-linecap="round"/>
+    <rect x="442" y="142" width="48" height="32" rx="4" fill="#D0D3C3" stroke="#303030" stroke-width="1.5"/>
+    <line x1="450" y1="154" x2="482" y2="154" stroke="#777777" stroke-width="2"/>
+  </g>
+
+  <!-- Output Conveyor + Palletised Stacked Polymer Crates -->
+  <g transform="translate(556, 264)">
+    <!-- Conveyor Frame -->
+    <rect x="0" y="142" width="290" height="18" rx="4" fill="#303030"/>
+    <rect x="22" y="160" width="12" height="46" fill="#171717"/>
+    <rect x="140" y="160" width="12" height="46" fill="#171717"/>
+    <rect x="256" y="160" width="12" height="46" fill="#171717"/>
+    <!-- Conveyor Rollers -->
+    <g fill="#777777">
+      <circle cx="16" cy="142" r="5"/>
+      <circle cx="42" cy="142" r="5"/>
+      <circle cx="68" cy="142" r="5"/>
+      <circle cx="94" cy="142" r="5"/>
+      <circle cx="120" cy="142" r="5"/>
+      <circle cx="146" cy="142" r="5"/>
+      <circle cx="172" cy="142" r="5"/>
+      <circle cx="198" cy="142" r="5"/>
+      <circle cx="224" cy="142" r="5"/>
+      <circle cx="250" cy="142" r="5"/>
+      <circle cx="276" cy="142" r="5"/>
+    </g>
+
+    <!-- Stack 1: Charcoal Crates -->
+    <g transform="translate(26, 24)">
+      <rect x="0" y="76" width="96" height="40" rx="4" fill="#303030" stroke="#171717" stroke-width="1.5"/>
+      <rect x="12" y="88" width="20" height="8" rx="2" fill="#777777"/>
+      <rect x="38" y="88" width="20" height="8" rx="2" fill="#777777"/>
+      <rect x="64" y="88" width="20" height="8" rx="2" fill="#777777"/>
+      <rect x="0" y="34" width="96" height="40" rx="4" fill="#303030" stroke="#171717" stroke-width="1.5"/>
+      <rect x="12" y="46" width="20" height="8" rx="2" fill="#777777"/>
+      <rect x="38" y="46" width="20" height="8" rx="2" fill="#777777"/>
+      <rect x="64" y="46" width="20" height="8" rx="2" fill="#777777"/>
+    </g>
+
+    <!-- Stack 2: Matte Sage Crates -->
+    <g transform="translate(148, -18)">
+      <rect x="0" y="118" width="102" height="40" rx="4" fill="#D0D3C3" stroke="#303030" stroke-width="1.5"/>
+      <rect x="14" y="130" width="20" height="8" rx="2" fill="#F5F5F2"/>
+      <rect x="41" y="130" width="20" height="8" rx="2" fill="#F5F5F2"/>
+      <rect x="68" y="130" width="20" height="8" rx="2" fill="#F5F5F2"/>
+      <rect x="0" y="76" width="102" height="40" rx="4" fill="#D0D3C3" stroke="#303030" stroke-width="1.5"/>
+      <rect x="14" y="88" width="20" height="8" rx="2" fill="#F5F5F2"/>
+      <rect x="41" y="88" width="20" height="8" rx="2" fill="#F5F5F2"/>
+      <rect x="68" y="88" width="20" height="8" rx="2" fill="#F5F5F2"/>
+      <rect x="0" y="34" width="102" height="40" rx="4" fill="#FFFFFF" stroke="#303030" stroke-width="1.5"/>
+      <rect x="14" y="46" width="20" height="8" rx="2" fill="#D0D3C3"/>
+      <rect x="41" y="46" width="20" height="8" rx="2" fill="#D0D3C3"/>
+      <rect x="68" y="46" width="20" height="8" rx="2" fill="#D0D3C3"/>
+    </g>
+  </g>
+</svg>
