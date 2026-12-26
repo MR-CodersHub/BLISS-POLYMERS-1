@@ -18,8 +18,8 @@
     {
       id: "all",
       label: "All Products",
-      countLabel: "08 Sample Lines",
-      description: "Complete wholesale sample lineup across crates, containers, pails, and OEM moulding.",
+      countLabel: "09 Sample Lines",
+      description: "Complete wholesale sample lineup across crates, containers, bottles, pails, and OEM moulding.",
       thumb: "assets/images/prod-crate-stack.png"
     },
     {
@@ -31,9 +31,9 @@
     },
     {
       id: "containers",
-      label: "Storage Containers",
-      countLabel: "02 Sample Lines",
-      description: "Nestable distribution totes and modular HDPE containers for retail stockists and bulk buyers.",
+      label: "Containers & Bottles",
+      countLabel: "03 Sample Lines",
+      description: "Nestable distribution totes, HDPE dispenser packs, and food-grade polymer water bottles.",
       thumb: "assets/images/prod-crate-stack.png"
     },
     {
@@ -216,7 +216,7 @@
       sku: "BP-CNT-201 (Sample)",
       name: "Heavy-Duty Stack & Nest Tote",
       category: "containers",
-      categoryLabel: "Storage Containers",
+      categoryLabel: "Containers & Bottles",
       isCutout: true,
       shortDesc: "Industrial 180-degree stack-and-nest tote boxes for warehouse picking, food processing, and bulk storage.",
       fullDesc:
@@ -293,7 +293,7 @@
       sku: "BP-CNT-202 (Sample)",
       name: "Square HDPE Dispenser & Pack",
       category: "containers",
-      categoryLabel: "Storage Containers",
+      categoryLabel: "Containers & Bottles",
       isCutout: true,
       shortDesc: "Clean-profile matte HDPE square bottles and modular retail containers for liquid, hygiene, and FMCG packing.",
       fullDesc:
@@ -363,6 +363,89 @@
         "Supplied with matched dispensers or sealed screw closures packed separately.",
         "Efficient square footprint lowers shipping volume for regional distributors.",
         "Food & cosmetic contact material declaration available on request (placeholder)."
+      ]
+    },
+    {
+      id: "bp-203",
+      sku: "BP-BTL-203 (Sample)",
+      name: "Drinking Water Bottle",
+      category: "containers",
+      categoryLabel: "Containers & Bottles",
+      isCutout: true,
+      shortDesc: "Clear and ice-tinted food-grade PET / BPA-free polymer drinking water bottle engineered for bottling plants, distributors, and wholesale retail.",
+      fullDesc:
+        "Sample product description — editable placeholder. Stretch blow-moulded drinking water bottle featuring a balanced waist grip groove, standard 28 mm tamper-evident screw neck finish, and stable petaloid base. Suitable for packaged drinking water lines, retail hydration multipacks, hospitality, and institutional bulk orders.",
+      polymer: "Virgin Food-Grade PET / BPA-Free Polymer (Placeholder)",
+      moq: "2,000 pcs (Sample MOQ)",
+      leadTime: "5–8 business days (Placeholder)",
+      packaging: "Hygienic shrink-wrapped poly sleeves · 120 pcs/bag (Placeholder)",
+      primaryImage: "assets/images/prod-water-bottle.png",
+      primaryAlt: "Clear polymer drinking water bottle with ribbed tamper-evident white screw cap",
+      gallery: [
+        {
+          src: "assets/images/prod-water-bottle.png",
+          alt: "Clear PET polymer drinking water bottle with ribbed white screw cap",
+          caption: "Primary View · Tamper-Evident Cap",
+          isCutout: true
+        },
+        {
+          src: "assets/images/prod-water-bottle-studio.jpg",
+          alt: "Studio profile of clear ridged PET drinking water bottle on grey seamless surface",
+          caption: "Studio Profile · Ridged Grip Wall",
+          isCutout: false
+        },
+        {
+          src: "assets/images/factory-qa-caliper.jpg",
+          alt: "Digital vernier caliper checking moulded neck and wall tolerances",
+          caption: "Neck & Wall Tolerance Check",
+          isCutout: false
+        },
+        {
+          src: "assets/images/resin-compounding.jpg",
+          alt: "Uniform virgin polymer pellets staged before stretch blow moulding",
+          caption: "Virgin Polymer Grade Input",
+          isCutout: false
+        }
+      ],
+      variants: [
+        {
+          id: "500ml-bottle",
+          label: "500 ml Standard",
+          dimensions: "Ø 64 × 205 mm (Placeholder)",
+          weight: "16 g ± 1 g (Sample)",
+          loadCapacity: "500 ml liquid fill (Sample)",
+          moq: "5,000 pcs (Sample MOQ)"
+        },
+        {
+          id: "1l-bottle",
+          label: "1 L Hydration",
+          dimensions: "Ø 78 × 268 mm (Placeholder)",
+          weight: "24 g ± 1.5 g (Sample)",
+          loadCapacity: "1,000 ml liquid fill (Sample)",
+          moq: "2,000 pcs (Sample MOQ)"
+        },
+        {
+          id: "2l-bottle",
+          label: "2 L Family Pack",
+          dimensions: "Ø 96 × 318 mm (Placeholder)",
+          weight: "42 g ± 2 g (Sample)",
+          loadCapacity: "2,000 ml liquid fill (Sample)",
+          moq: "1,000 pcs (Sample MOQ)"
+        }
+      ],
+      colors: ["Crystal Clear", "Ice Blue Tint", "White Cap", "Blue Cap", "Custom Shade on MOQ"],
+      specs: [
+        { label: "Polymer Grade (Placeholder)", value: "100% Virgin Food-Contact PET / BPA-Free Copolymer" },
+        { label: "Neck Finish (Placeholder)", value: "28 mm PCO 1810 / 1881 standard threaded neck" },
+        { label: "Closure Type", value: "Ribbed HDPE tamper-evident break-band screw cap" },
+        { label: "Optical Finish", value: "High-clarity crystal gloss or custom lightly frosted surface" },
+        { label: "Drop & Leak Screening", value: "Batch-level seam & pressure check prior to packing (Placeholder)" },
+        { label: "Label Area", value: "Smooth cylindrical wrap band for BOPP / shrink-sleeve labels" }
+      ],
+      supplyNotes: [
+        "Supplied bagged and dust-sealed with matching tamper-evident screw caps.",
+        "Available as blown ready-to-fill bottles or wholesale preforms on request.",
+        "Custom gram weight tolerances and embossed brand rings quoted on bulk MOQ."
       ]
     },
     {
